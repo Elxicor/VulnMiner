@@ -1,0 +1,30 @@
+{
+  "captured_at": "2026-12-14T22:43:29.2509676Z",
+  "e07": {
+    "merged": true,
+    "merge_commit_sha": "543514f8830ba833bf94321a0bd8289e84b4541b",
+    "merged_at": "2026-12-14T22:36:43Z",
+    "pull_request": "https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/13"
+  },
+  "ruleset": {
+    "bypass_actors": null,
+    "required_checks": [
+      "espe-gate",
+      "policy-guard"
+    ],
+    "enforcement": "active",
+    "url": null,
+    "branches": [
+      "refs/heads/dev",
+      "refs/heads/test",
+      "refs/heads/main"
+    ]
+  },
+  "policy_guard_run": {
+    "status": "completed",
+    "id": 49411136919,
+    "url": "https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49411136919",
+    "head_sha": "cdaa2a91d2acb9e6d743a6fe3593f57fde939f26",
+    "conclusion": "startup_failure"
+  }
+}

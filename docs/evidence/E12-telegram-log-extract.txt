@@ -1,0 +1,4 @@
+2026-12-14T22:26:17.4290594Z [36;1m    raise SystemExit('Telegram notification failed')[0m
+2026-12-14T22:26:17.4354211Z   VM_RUN_URL: https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49408424289
+2026-12-14T22:26:17.9639871Z Telegram notification failed
+2026-12-14T22:26:17.9749316Z ##[error]Process completed with exit code 1.

@@ -24,7 +24,9 @@ La [ejecución remota del PR #5](https://github.com/Elxicor/Repositorio_Test_Pro
 
 **CUMPLIDO Y VERIFICADO:** paquete/CLI, modelo real, taxonomía representada, códigos 0/1/2, JSON, análisis diferencial por archivo, GitHub Action y workflow reutilizable, segundo consumidor, ruleset con PR y `espe-gate`, E01–E06, E08–E11 en el alcance preciso de `docs/ESCENARIOS.md`.
 
-**IMPLEMENTADO, PENDIENTE DE VERIFICACIÓN:** merge final E07, registro detallado E12, recepción visual de Telegram, verificación de protección independiente de archivos críticos. El workflow `policy-guard.yml` está en `dev`/`test`, pero su check no figura como obligatorio en el ruleset; por eso no se afirma protección efectiva contra modificación del workflow desde un PR. El modo diferencial actual atribuye como nuevos hallazgos existentes si se edita su archivo.
+**IMPLEMENTADO, PENDIENTE DE VERIFICACIÓN:** recepción visual de Telegram y ejecución operativa de `policy-guard`. El workflow está en `dev`, `test` y `main`; el ruleset 29501496 exige tanto `espe-gate` como `policy-guard`, sin bypass. La primera [ejecución de `policy-guard`](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49411136919) terminó `startup_failure` con cero jobs. El check obligatorio queda ausente y previene nuevas integraciones, pero la protección independiente aún no está verificada como funcional. El modo diferencial actual atribuye como nuevos hallazgos existentes si se edita su archivo.
+
+**Actualización E07/E12:** [PR #13](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/13) se integró a `main` con merge SHA `543514f8830ba833bf94321a0bd8289e84b4541b`; [E12](evidence/E12-telegram-log-extract.txt) tiene log autenticado de fallo y gate bloqueado. Véase [evidencia Telegram consolidada](evidence/TELEGRAM-CONSOLIDADO.md).
 
 **NO CUMPLIDO:** evaluación exhaustiva de 60 hallazgos pendientes del escaneo histórico y evidencia de cobertura completa de todas las categorías OWASP. Estas limitaciones no se presentan como requisitos verificados.
 
@@ -47,9 +49,9 @@ Estado: **Local** = implementado y comprobado localmente; **Parcial** = código 
 | R11 | 4.2/p4 | Validar ramas origen/destino | `vulnminer/branches.py` | `test_branch_matrix` | Local |
 | R12 | 4.2/p4 | Impedir salto de etapas | `vulnminer/branches.py`, workflow reutilizable | PR E03 y E04: `branches` y gate fallaron; ruleset bloqueó | GitHub para E03/E04; E05 pendiente |
 | R13 | 4.2/p4 | Evitar bypass | Ruleset remoto | API confirma lista de bypass vacía; push del propietario rechazado | GitHub: verificado para push a `dev` |
-| R14 | 4.2/p4 | Configurar checks requeridos | Ruleset remoto | API confirma `espe-gate`, política estricta y un revisor requerido | GitHub: configurado |
+| R14 | 4.2/p4 | Configurar checks requeridos | Ruleset remoto | API confirma `espe-gate` y `policy-guard`, política estricta, cero bypass; [snapshot](evidence/E07-ruleset-policy-guard.json) | GitHub: configurado; `policy-guard` con `startup_failure` |
 | R15 | 4.2/p4 | Reejecutar al incorporar commits | Evento `pull_request synchronize` en consumidor | Sin ejecución remota | Pendiente |
-| R16 | 4.2/p4 | Proteger pipeline y modelo | CODEOWNERS + ruleset remoto | Revisión de CODEOWNERS exigida; falta intento adversarial | Parcial |
+| R16 | 4.2/p4 | Proteger pipeline y modelo | `policy-guard.yml`, ruleset remoto | Check obligatorio configurado; [primer run](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49411136919) no arrancó | Implementado, pendiente de verificación operativa |
 | R17 | 4.3/p6 | Identificar archivos modificados con git diff | `vulnminer/gitdiff.py` | `test_gitdiff_handles_rename_and_delete`; PR #5 local selecciona CODEOWNERS y preserva 92 hallazgos antiguos | Local verificado; remoto en progreso |
 | R18 | 4.3/p6 | Ejecutar modelo por CLI con contexto | `vulnminer/cli.py`, `scanner.py` | Escaneo SecureShop | Local |
 | R19 | 4.3/p6 | Reutilizar transformaciones SEMMA | `features.py`, artefacto | Escaneo local | Local |
@@ -63,7 +65,7 @@ Estado: **Local** = implementado y comprobado localmente; **Parcial** = código 
 | R27 | Tabla 2/p9 | TEST añade funcional, API, autenticación y autorización | Consumidor SecureShop | No conectado | Pendiente |
 | R28 | Tabla 2/p9 | MAIN añade validación final | Consumidor SecureShop | No conectado | Pendiente |
 | R29 | 4.5/p10-11 | Mensaje Telegram y secretos | `telegram.py`, job `notify` | Secretos instalados por usuario; [paso remoto](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49400532845/job/152049167162) success; sin captura de chat | Parcial |
-| R30 | Tabla 3/p12 | E01–E12 | `docs/ESCENARIOS.md` | E03, E04 y E11 con bloqueo remoto; otros escenarios pendientes | Parcial |
+| R30 | Tabla 3/p12 | E01–E12 | `docs/ESCENARIOS.md` | E01–E12 con PRs, runs y resultados reales; E02 sin captura de chat, E12 con log saneado | Parcial en evidencia visual de Telegram |
 | R31 | 6/p15 | Entregables y evidencia | Carpeta proyecto | No está completa | Parcial |
 | R32 | Tablas 4-5/p16 | Defensa tecnológica e individual | `docs/ESTADO-Y-TRAZABILIDAD.md` | Defensa individual aún no realizada | Pendiente |
 

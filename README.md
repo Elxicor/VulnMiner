@@ -1,6 +1,6 @@
 # VulnMiner — Código y cinco notebooks SEMMA
 
-> **Estado de entrega (14-12-2026):** [v1.0.1](https://github.com/Elxicor/VulnMiner/tree/v1.0.1) empaquetado e integrado con [SecureShop](https://github.com/Elxicor/Repositorio_Test_Proyecto). E01 y E06 se integraron tras checks exitosos; E07 pasó checks y espera merge. E12 conserva el bloqueo, pero falta acceso al log de Telegram. Consulte [trazabilidad](docs/ESTADO-Y-TRAZABILIDAD.md), [escenarios](docs/ESCENARIOS.md), [integración](docs/INTEGRACION.md) y [defensa](docs/DEFENSA-Y-DEMO.md). La entrega aún tiene pendientes explícitos.
+> **Estado de entrega (14-12-2026):** [v1.0.1](https://github.com/Elxicor/VulnMiner/tree/v1.0.1) empaquetado e integrado con [SecureShop](https://github.com/Elxicor/Repositorio_Test_Proyecto). E01, E06 y E07 se integraron tras checks exitosos. E12 conservó el bloqueo y el log autenticado registró el fallo de Telegram. Consulte [trazabilidad](docs/ESTADO-Y-TRAZABILIDAD.md), [escenarios](docs/ESCENARIOS.md), [Telegram](docs/evidence/TELEGRAM-CONSOLIDADO.md), [integración](docs/INTEGRACION.md) y [defensa](docs/DEFENSA-Y-DEMO.md). El check `policy-guard` está exigido por el ruleset, pero su primera ejecución falló al arrancar y requiere resolver esa limitación antes de nuevas integraciones.
 
 ```sh
 python -m pip install .

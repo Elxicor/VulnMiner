@@ -4,7 +4,7 @@
 
 1. Abrir [ruleset ESPE](https://github.com/Elxicor/Repositorio_Test_Proyecto/rules/29501496): `dev`, `test`, `main`; PR y check `espe-gate` obligatorios, sin bypass. Las aprobaciones generales están en cero por decisión del propietario.
 2. Mostrar [E01](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/6) y [E06](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/11): checks completos y merges a `dev` y `test`.
-3. Mostrar [E07](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/13): checks aprobados. Si sigue abierto, realizar el merge únicamente cuando GitHub muestre `espe-gate` exitoso y ninguna regla bloqueante.
+3. Mostrar [E07](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/13): checks aprobados y merge a `main` (`543514f`).
 4. Mostrar saltos rechazados: [E03](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/1), [E04](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/3), [E05](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/8).
 5. Mostrar [E02 y E10](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/9): primer commit `7d3f546` bloqueado por CWE-798 y [run de Telegram](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49407284484); commit correctivo `cdaa2a9` y [checks reejecutados](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49407614979).
 6. Mostrar [E08 y E12](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/12): modelo de prueba con checksum inválido, salida 2; Chat ID deliberadamente inválido, gate sigue fallido. No integrar esta rama.
@@ -29,10 +29,10 @@ El código 0 significa PASS; 1, hallazgo bloqueante; 2, fallo de modelo, configu
 
 **¿Qué garantiza el bloqueo?** El ruleset exige PR y `espe-gate`. Este agrega resultados de análisis, compilación y pruebas del stack. Una rama inválida, fallo de modelo, prueba fallida o hallazgo bloqueante hace fallar el gate.
 
-**¿Telegram puede cambiar BLOCKED a PASS?** No. La notificación se ejecuta en un job separado y sin checkout del PR. En E12 el gate siguió fallido; falta corroborar el registro HTTP con el log autenticado.
+**¿Telegram puede cambiar BLOCKED a PASS?** No. La notificación se ejecuta en un job separado y sin checkout del PR. En E12 el log autenticado registró `Telegram notification failed`, mientras el gate siguió fallido. El paso figura como éxito por `continue-on-error`, una limitación visible del workflow.
 
 **¿Cubre todas las categorías OWASP?** La taxonomía representa las diez categorías web de 2025 y las diez API de 2023, pero la detectabilidad del modelo es parcial. No se debe confundir representación con cobertura probada.
 
 **¿Cómo se reutiliza?** Fijando un SHA del [workflow reutilizable](../.github/workflows/security.yml) o la [acción](../action.yml). El [segundo consumidor](https://github.com/Elxicor/VulnMiner-Consumer-Demo/actions/runs/49348293519) ejecutó el workflow sin copiar el motor.
 
-**¿Cuál es el riesgo pendiente?** Los hallazgos antiguos de SecureShop requieren triaje adicional y el modo diferencial v1.0.1 decide por archivo, no por línea ni regresión semántica. La protección independiente de archivos críticos aún no está registrada como check obligatorio del ruleset. Véase [informe](INFORME-DE-EJECUCION.md).
+**¿Cuál es el riesgo pendiente?** Los hallazgos antiguos de SecureShop requieren triaje adicional y el modo diferencial v1.0.1 decide por archivo, no por línea ni regresión semántica. `policy-guard` está registrado como check obligatorio, pero su primera ejecución terminó en `startup_failure` antes de crear jobs. Esto bloquea nuevas integraciones hasta resolver el arranque. Véase [informe](INFORME-DE-EJECUCION.md).
