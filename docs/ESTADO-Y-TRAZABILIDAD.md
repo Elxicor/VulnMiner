@@ -1,6 +1,6 @@
 # Estado verificable y trazabilidad (14-12-2026)
 
-La especificación académica es `proyecto_integrador_segundo_parciall (1).pdf` (17 páginas). **Este documento no certifica cumplimiento total.** VulnMiner se publicó en [Elxicor/VulnMiner](https://github.com/Elxicor/VulnMiner) y pasó tres ejecuciones de `VulnMiner Self Test` el 14-12-2026, incluida [la ejecución del commit `f665fdd`](https://github.com/Elxicor/VulnMiner/actions/runs/49347072612). La acción compuesta se probó en GitHub contra el segundo consumidor incluido, pero el workflow `workflow_call` y la protección de ramas del consumidor no están verificados. SecureShop tiene `origin` en `Elxicor/Repositorio_Test_Proyecto`; sus ramas `dev` y `test` ya fueron creadas, pero la protección está pendiente.
+La especificación académica es `proyecto_integrador_segundo_parciall (1).pdf` (17 páginas). **Este documento no certifica cumplimiento total.** VulnMiner está publicado bajo GPL-2.0 en [Elxicor/VulnMiner](https://github.com/Elxicor/VulnMiner), versión `v1.0.0` (`2c3167949831f4cca62eaef4bb0ddaa14498d1da`). Pasó [selftest y acción compuesta](https://github.com/Elxicor/VulnMiner/actions/runs/49347443263). El [segundo consumidor independiente](https://github.com/Elxicor/VulnMiner-Consumer-Demo/actions/runs/49348293519) ejecutó con éxito el workflow `workflow_call` genérico. En SecureShop se activó el [ruleset ESPE](https://github.com/Elxicor/Repositorio_Test_Proyecto/rules/29501496) sobre `dev`, `test` y `main`; un push directo a `dev` fue rechazado por GitHub con `GH013`. El [PR E03](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/1) está en ejecución; su veredicto final sigue pendiente.
 
 ## Línea base
 
@@ -23,19 +23,19 @@ Estado: **Local** = implementado y comprobado localmente; **Parcial** = código 
 | R01 | 4.1/p3 | Proyecto de microservicios | SecureShop | `compose.yaml`, cuatro componentes | Parcial: no se ejecutó toda la aplicación |
 | R02 | 4.1/p3 | GitHub como repositorio | VulnMiner y SecureShop | Repositorio público VulnMiner y remotos Git | Local y GitHub |
 | R03 | 4.1/p3 | Modelo SEMMA integrado | `vulnminer/scanner.py`, notebooks | Escaneos locales | Local |
-| R04 | 4.1/p3 | GitHub Actions | `.github/workflows/selftest.yml`, `security.yml` | `Self Test` pasó en GitHub; workflow de consumidor pendiente | Parcial |
+| R04 | 4.1/p3 | GitHub Actions | `.github/workflows/selftest.yml`, `security.yml` | [Selftest](https://github.com/Elxicor/VulnMiner/actions/runs/49347443263) y [workflow reutilizable en segundo consumidor](https://github.com/Elxicor/VulnMiner-Consumer-Demo/actions/runs/49348293519) | GitHub: genérico verificado; ESPE pendiente |
 | R05 | 4.1/p3 | Telegram Bot API | `vulnminer/telegram.py` | Sin secretos ni envío real | Parcial |
 | R06 | 4.1/p3 | Comunicación de componentes | `vulnminer/cli.py` | Escaneo local | Parcial |
 | R07 | 4.1/p3 | Trazabilidad de cambios y decisiones | `vulnminer/gitdiff.py`, reporte JSON | Sin PR real | Parcial |
-| R08 | 4.2/p4 | Prohibir push directo a dev/test/main | Ruleset remoto | Ninguna | Pendiente |
-| R09 | 4.2/p4 | Integrar solo mediante PR | Ruleset remoto | Ninguna | Pendiente |
-| R10 | 4.2/p4 | Checks obligatorios | Ruleset remoto; `security-gate` | Ninguna | Pendiente |
+| R08 | 4.2/p4 | Prohibir push directo a dev/test/main | Ruleset remoto | [Ruleset activo](https://github.com/Elxicor/Repositorio_Test_Proyecto/rules/29501496); push directo a `dev` rechazado `GH013` | GitHub: `dev` probado; `test`/`main` configurados |
+| R09 | 4.2/p4 | Integrar solo mediante PR | Ruleset remoto | Push a `dev` rechazado con mensaje «Changes must be made through a pull request» | GitHub: `dev` probado |
+| R10 | 4.2/p4 | Checks obligatorios | Ruleset remoto; `espe-gate` | API pública confirma `required_status_checks` con `espe-gate` | GitHub: configurado; verificación de PR pendiente |
 | R11 | 4.2/p4 | Validar ramas origen/destino | `vulnminer/branches.py` | `test_branch_matrix` | Local |
 | R12 | 4.2/p4 | Impedir salto de etapas | `vulnminer/branches.py`, workflow reutilizable | `test_branch_matrix`; sin check remoto requerido | Parcial |
-| R13 | 4.2/p4 | Evitar bypass | Ruleset remoto | Ninguna | Pendiente |
-| R14 | 4.2/p4 | Configurar checks requeridos | Ruleset remoto | Ninguna | Pendiente |
+| R13 | 4.2/p4 | Evitar bypass | Ruleset remoto | API confirma lista de bypass vacía; push del propietario rechazado | GitHub: verificado para push a `dev` |
+| R14 | 4.2/p4 | Configurar checks requeridos | Ruleset remoto | API confirma `espe-gate`, política estricta y un revisor requerido | GitHub: configurado |
 | R15 | 4.2/p4 | Reejecutar al incorporar commits | Evento `pull_request synchronize` en consumidor | Sin ejecución remota | Pendiente |
-| R16 | 4.2/p4 | Proteger pipeline y modelo | CODEOWNERS + ruleset remoto | Ninguna | Pendiente |
+| R16 | 4.2/p4 | Proteger pipeline y modelo | CODEOWNERS + ruleset remoto | Revisión de CODEOWNERS exigida; falta intento adversarial | Parcial |
 | R17 | 4.3/p6 | Identificar archivos modificados con git diff | `vulnminer/gitdiff.py` | Prueba pendiente | Parcial |
 | R18 | 4.3/p6 | Ejecutar modelo por CLI con contexto | `vulnminer/cli.py`, `scanner.py` | Escaneo SecureShop | Local |
 | R19 | 4.3/p6 | Reutilizar transformaciones SEMMA | `features.py`, artefacto | Escaneo local | Local |
@@ -55,9 +55,8 @@ Estado: **Local** = implementado y comprobado localmente; **Parcial** = código 
 
 ## Condiciones externas para demostrar cumplimiento
 
-1. Publicar VulnMiner en un repositorio propio autorizado y fijar una versión inmutable.
-2. Configurar SecureShop como consumidor, las ramas `dev`, `test`, `main`, CODEOWNERS y rulesets con `security-gate` obligatorio, PR obligatorio y push directo prohibido.
-3. Agregar secretos Telegram únicamente al entorno confiable de notificación.
-4. Ejecutar E01–E12 en GitHub y registrar URLs, SHAs, reportes y evidencias reales. Un escaneo local nunca prueba que GitHub bloquee un merge.
+1. Agregar secretos Telegram únicamente al entorno confiable de notificación y verificar un envío real.
+2. Terminar la ejecución de los PRs E01–E12 en GitHub y registrar URLs, SHAs, reportes y evidencias reales. Un escaneo local nunca prueba que GitHub bloquee un merge.
+3. Obtener un revisor independiente autorizado para las aprobaciones obligatorias. El autor no puede aprobar sus propios PRs.
 
 No se ha creado ninguna evidencia externa simulada.
