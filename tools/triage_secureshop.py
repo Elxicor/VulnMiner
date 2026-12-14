@@ -13,6 +13,8 @@ def assessment(finding):
     path = finding["archivo"]
     line = finding["linea"]
     description = finding["descripcion"]
+    if path == "product-service/app/db/seed.py":
+        return "FALSO_POSITIVO", "Rutina de semilla interna con catálogo estático; usa SQLAlchemy parametrizado y los print no son HTML ni respuesta HTTP."
     if path == "ms-users-nestjs/src/database/seed.ts" and line in {64, 80, 96, 113, 129} and "secretos embebidos" in description:
         return "REAL_CORREGIDA_EN_PR4", "Contraseña fija de cinco cuentas de demostración; PR #4 exige DEMO_SEED_PASSWORD efímero."
     if path == "ms-users-nestjs/src/config/env.schema.ts" and line == 58 and "secretos embebidos" in description:

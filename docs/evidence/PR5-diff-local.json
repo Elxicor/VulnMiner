@@ -1,0 +1,2380 @@
+{
+  "schema_version": 1,
+  "proyecto": "secure-shop",
+  "fecha": "2026-12-14T22:03:17.033615+00:00",
+  "resultado": "PASS",
+  "codigo_salida": 0,
+  "errores": [],
+  "hallazgos": [],
+  "archivos_analizados": 123,
+  "commit_base": "origin/dev",
+  "commit_analizado": "origin/feature/codeowners-reviewers",
+  "pull_request": null,
+  "rama_origen": null,
+  "rama_destino": null,
+  "ejecucion": null,
+  "version": "1.0.0",
+  "politica": {
+    "schema_version": 1,
+    "profile": "espe",
+    "blocking_severities": [
+      "Crítica",
+      "Alta",
+      "Media"
+    ],
+    "minimum_coverage": 1,
+    "analyzers": [
+      "model"
+    ]
+  },
+  "modelo_sha256": "ab94aa7ff391137de423a76c7a90ddf851b1fea0bcca865f109fa4c533d6c2b9",
+  "ruta": "C:\\Users\\ERICK\\Documents\\Universidad\\Erick\\7.Septimo Semestre\\Desarrollo Software Seguro\\secure-shop",
+  "estandares": [
+    "api2023",
+    "owasp2025"
+  ],
+  "umbral": 0.2,
+  "modelo": "SVM lineal (Platt) {'C': 10}",
+  "entrenado": "2026-11-24T12:20:19",
+  "microservicios": [
+    {
+      "name": "gateway",
+      "path": "C:\\Users\\ERICK\\Documents\\Universidad\\Erick\\7.Septimo Semestre\\Desarrollo Software Seguro\\secure-shop\\api-gateway",
+      "rel": "api-gateway",
+      "technologies": [],
+      "frameworks": [],
+      "archivos": 1,
+      "unidades": 1,
+      "hallazgos": 0
+    },
+    {
+      "name": "orders",
+      "path": "C:\\Users\\ERICK\\Documents\\Universidad\\Erick\\7.Septimo Semestre\\Desarrollo Software Seguro\\secure-shop\\order-service",
+      "rel": "order-service",
+      "technologies": [
+        "java-maven"
+      ],
+      "frameworks": [
+        "Spring Boot"
+      ],
+      "archivos": 18,
+      "unidades": 100,
+      "hallazgos": 8
+    },
+    {
+      "name": "products",
+      "path": "C:\\Users\\ERICK\\Documents\\Universidad\\Erick\\7.Septimo Semestre\\Desarrollo Software Seguro\\secure-shop\\product-service",
+      "rel": "product-service",
+      "technologies": [
+        "python"
+      ],
+      "frameworks": [
+        "FastAPI"
+      ],
+      "archivos": 29,
+      "unidades": 172,
+      "hallazgos": 43
+    },
+    {
+      "name": "users-seed",
+      "path": "C:\\Users\\ERICK\\Documents\\Universidad\\Erick\\7.Septimo Semestre\\Desarrollo Software Seguro\\secure-shop\\ms-users-nestjs",
+      "rel": "ms-users-nestjs",
+      "technologies": [
+        "nodejs"
+      ],
+      "frameworks": [
+        "NestJS"
+      ],
+      "archivos": 74,
+      "unidades": 436,
+      "hallazgos": 38
+    }
+  ],
+  "por_categoria": {
+    "API8:2023": 2,
+    "A03:2025": 1,
+    "A02:2025": 1,
+    "A07:2025": 15,
+    "API2:2023": 15,
+    "A05:2025": 9,
+    "A08:2025": 3,
+    "API3:2023": 3,
+    "A09:2025": 3,
+    "A01:2025": 2,
+    "API5:2023": 1,
+    "API4:2023": 1
+  },
+  "cobertura": {
+    "evaluadas": [
+      "A01:2025",
+      "A02:2025",
+      "A03:2025",
+      "A04:2025",
+      "A05:2025",
+      "A06:2025",
+      "A07:2025",
+      "A08:2025",
+      "A09:2025",
+      "A10:2025",
+      "API1:2023",
+      "API2:2023",
+      "API3:2023",
+      "API4:2023",
+      "API5:2023",
+      "API7:2023",
+      "API8:2023"
+    ],
+    "no_evaluadas": [
+      "API6:2023",
+      "API9:2023",
+      "API10:2023"
+    ]
+  },
+  "metricas_modelo": {
+    "f1_macro": 0.9585852728733489,
+    "f1_micro": 0.9829457364341085,
+    "precision_micro": 0.9968553459119497,
+    "recall_micro": 0.9694189602446484,
+    "f1_vuln": 0.9902152641878669
+  },
+  "aviso": "Los hallazgos son potenciales: requieren verificación manual o dinámica; la confianza del modelo no equivale a severidad.",
+  "diff": {
+    "merge_base": "1268fe76ffb1b7f11547d48c59c71ab49c28bbbf",
+    "changed": [
+      ".github/CODEOWNERS"
+    ],
+    "deleted": []
+  },
+  "hallazgos_preexistentes": [
+    {
+      "servicio": "(raíz/infraestructura)",
+      "archivo": "compose.yaml",
+      "lenguaje": "compose",
+      "linea": 123,
+      "rango": [
+        121,
+        150
+      ],
+      "descripcion": "Patrón asociado con: Configuración de seguridad incorrecta",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        "API8:2023"
+      ],
+      "cwe": "",
+      "confianza": 0.969,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-69676eb91c3e"
+    },
+    {
+      "servicio": "(raíz/infraestructura)",
+      "archivo": "compose.yaml",
+      "lenguaje": "compose",
+      "linea": 123,
+      "rango": [
+        106,
+        135
+      ],
+      "descripcion": "Validación TLS deshabilitada / transporte sin cifrar",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-295",
+      "confianza": 0.941,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Mantener la verificación de certificados y exigir HTTPS/TLS.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-763ab0b229b7"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/requirements.txt",
+      "lenguaje": "requirements",
+      "linea": 14,
+      "rango": [
+        1,
+        23
+      ],
+      "descripcion": "Dependencia con vulnerabilidades conocidas",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [],
+      "cwe": "CWE-1395",
+      "confianza": 0.842,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Actualizar a versiones sin CVE conocidos y automatizar auditorías (SCA, Dependabot, pip-audit, npm audit).",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-78c61bf76b72"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/app.module.ts",
+      "lenguaje": "typescript",
+      "linea": 110,
+      "rango": [
+        108,
+        112
+      ],
+      "descripcion": "CORS permisivo",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A02:2025"
+      ],
+      "owasp_api_2023": [
+        "API8:2023"
+      ],
+      "cwe": "CWE-942",
+      "confianza": 0.739,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Restringir orígenes a una lista explícita y no combinar '*' con credenciales.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-79d349dafa1c"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 431,
+      "rango": [
+        421,
+        450
+      ],
+      "descripcion": "Credenciales o secretos embebidos",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-798",
+      "confianza": 0.656,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Mover secretos a variables de entorno o gestor de secretos y rotar los expuestos.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-0c01d4b6e766"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/security/dependencies.py",
+      "lenguaje": "python",
+      "linea": 100,
+      "rango": [
+        88,
+        108
+      ],
+      "descripcion": "Verificación JWT defectuosa",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-347",
+      "confianza": 0.625,
+      "severidad": "Alta",
+      "origen_categoria": "mapeo CWE→OWASP (el modelo multietiqueta no superó el umbral)",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Verificar firma, algoritmo fijo, expiración y audiencia; nunca aceptar alg=none.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-11f8724dc27b"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 422,
+      "rango": [
+        396,
+        425
+      ],
+      "descripcion": "Cross-Site Scripting (XSS)",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A05:2025"
+      ],
+      "owasp_api_2023": [],
+      "cwe": "CWE-79",
+      "confianza": 0.621,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Escapar/codificar la salida según contexto y usar motores de plantillas con auto-escape.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-dfc947799782"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/crud/product_category.py",
+      "lenguaje": "python",
+      "linea": 73,
+      "rango": [
+        66,
+        79
+      ],
+      "descripcion": "Asignación masiva de propiedades",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A08:2025"
+      ],
+      "owasp_api_2023": [
+        "API3:2023"
+      ],
+      "cwe": "CWE-915",
+      "confianza": 0.583,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Usar DTOs con lista blanca de campos y marcar propiedades sensibles como solo lectura.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-74b143362940"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 297,
+      "rango": [
+        283,
+        312
+      ],
+      "descripcion": "Patrón asociado con: Inyección",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A05:2025"
+      ],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.582,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-c8ef56f76069"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 178,
+      "rango": [
+        168,
+        197
+      ],
+      "descripcion": "Inyección SQL",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A05:2025"
+      ],
+      "owasp_api_2023": [],
+      "cwe": "CWE-89",
+      "confianza": 0.575,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Usar consultas parametrizadas / ORM y nunca concatenar entrada del usuario en SQL.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-f1c8598e563a"
+    },
+    {
+      "servicio": "orders",
+      "archivo": "order-service/src/main/java/ec/edu/espe/ordenes/api/OrdenService.java",
+      "lenguaje": "java",
+      "linea": 71,
+      "rango": [
+        60,
+        87
+      ],
+      "descripcion": "Aleatoriedad insuficiente",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-330",
+      "confianza": 0.561,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Usar generadores criptográficos (secrets, SecureRandom, crypto.randomBytes).",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-beb00a392d11"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 228,
+      "rango": [
+        218,
+        247
+      ],
+      "descripcion": "Inyección SQL",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A05:2025"
+      ],
+      "owasp_api_2023": [],
+      "cwe": "CWE-89",
+      "confianza": 0.56,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Usar consultas parametrizadas / ORM y nunca concatenar entrada del usuario en SQL.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-d24c2b26d2f3"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 475,
+      "rango": [
+        451,
+        480
+      ],
+      "descripcion": "Datos sensibles en logs",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A09:2025"
+      ],
+      "owasp_api_2023": [],
+      "cwe": "CWE-532",
+      "confianza": 0.558,
+      "severidad": "Media",
+      "origen_categoria": "mapeo CWE→OWASP (el modelo multietiqueta no superó el umbral)",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "No registrar contraseñas, tokens ni PII; enmascarar valores y registrar eventos de seguridad relevantes.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-5c7a3be3ee81"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/api/v1/endpoints/product_categories.py",
+      "lenguaje": "python",
+      "linea": 198,
+      "rango": [
+        198,
+        220
+      ],
+      "descripcion": "API sin esquema de seguridad definido",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-306",
+      "confianza": 0.55,
+      "severidad": "Alta",
+      "origen_categoria": "mapeo CWE→OWASP (el modelo multietiqueta no superó el umbral)",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Definir securitySchemes y aplicar 'security' global en la especificación.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-76c2b8655103"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 414,
+      "rango": [
+        411,
+        440
+      ],
+      "descripcion": "Patrón asociado con: Inyección",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A05:2025"
+      ],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.544,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-342ea4caf5b1"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 252,
+      "rango": [
+        233,
+        262
+      ],
+      "descripcion": "Datos sensibles en logs",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-532",
+      "confianza": 0.515,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "No registrar contraseñas, tokens ni PII; enmascarar valores y registrar eventos de seguridad relevantes.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-c1e19fd86af6"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 202,
+      "rango": [
+        183,
+        212
+      ],
+      "descripcion": "Cross-Site Scripting (XSS)",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-79",
+      "confianza": 0.508,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Escapar/codificar la salida según contexto y usar motores de plantillas con auto-escape.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-3c59bc57a331"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 202,
+      "rango": [
+        198,
+        217
+      ],
+      "descripcion": "Patrón asociado con: Inyección",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A05:2025"
+      ],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.502,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-8ec85b558bc8"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/scripts/authorize-gmail.mjs",
+      "lenguaje": "javascript",
+      "linea": 55,
+      "rango": [
+        52,
+        66
+      ],
+      "descripcion": "Aleatoriedad insuficiente",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-330",
+      "confianza": 0.501,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Usar generadores criptográficos (secrets, SecureRandom, crypto.randomBytes).",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-79c016900a3d"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 252,
+      "rango": [
+        248,
+        267
+      ],
+      "descripcion": "Patrón asociado con: Inyección",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A05:2025"
+      ],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.5,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-eb606c9fbea1"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/crud/product.py",
+      "lenguaje": "python",
+      "linea": 41,
+      "rango": [
+        38,
+        47
+      ],
+      "descripcion": "Asignación masiva de propiedades",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A08:2025"
+      ],
+      "owasp_api_2023": [
+        "API3:2023"
+      ],
+      "cwe": "CWE-915",
+      "confianza": 0.497,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Usar DTOs con lista blanca de campos y marcar propiedades sensibles como solo lectura.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-20836989f5cd"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 381,
+      "rango": [
+        381,
+        410
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.485,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-2be85b97804c"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/crud/category.py",
+      "lenguaje": "python",
+      "linea": 40,
+      "rango": [
+        37,
+        46
+      ],
+      "descripcion": "Asignación masiva de propiedades",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A08:2025"
+      ],
+      "owasp_api_2023": [
+        "API3:2023"
+      ],
+      "cwe": "CWE-915",
+      "confianza": 0.474,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Usar DTOs con lista blanca de campos y marcar propiedades sensibles como solo lectura.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-24b189a4c363"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/config/env.schema.ts",
+      "lenguaje": "typescript",
+      "linea": 58,
+      "rango": [
+        35,
+        64
+      ],
+      "descripcion": "Credenciales o secretos embebidos",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A07:2025",
+        "A09:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-798",
+      "confianza": 0.468,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Mover secretos a variables de entorno o gestor de secretos y rotar los expuestos.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-7f007e6ee461"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/api/v1/endpoints/products.py",
+      "lenguaje": "python",
+      "linea": 204,
+      "rango": [
+        204,
+        207
+      ],
+      "descripcion": "Autorización a nivel de objeto ausente (BOLA/IDOR)",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A01:2025"
+      ],
+      "owasp_api_2023": [
+        "API5:2023"
+      ],
+      "cwe": "CWE-639",
+      "confianza": 0.467,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Verificar en cada petición que el recurso pertenece al usuario autenticado (filtro por propietario o política).",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-9d1e2d82273a"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 247,
+      "rango": [
+        227,
+        256
+      ],
+      "descripcion": "API sin esquema de seguridad definido",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-306",
+      "confianza": 0.466,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Definir securitySchemes y aplicar 'security' global en la especificación.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-b6038cd9400b"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 475,
+      "rango": [
+        466,
+        495
+      ],
+      "descripcion": "Verificación JWT defectuosa",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-347",
+      "confianza": 0.455,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Verificar firma, algoritmo fijo, expiración y audiencia; nunca aceptar alg=none.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-85f3681e466d"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 247,
+      "rango": [
+        242,
+        271
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.447,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-b472a6d49488"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 644,
+      "rango": [
+        636,
+        665
+      ],
+      "descripcion": "Esquema permite propiedades sensibles escribibles",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-915",
+      "confianza": 0.422,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Usar additionalProperties:false y readOnly en campos sensibles (role, isAdmin).",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-1965ec6db39c"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 902,
+      "rango": [
+        876,
+        902
+      ],
+      "descripcion": "Endpoint sin autenticación",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-306",
+      "confianza": 0.393,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Aplicar autenticación por defecto a todos los endpoints y declarar excepciones explícitas.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-47c4c4371043"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 306,
+      "rango": [
+        298,
+        327
+      ],
+      "descripcion": "API sin esquema de seguridad definido",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-306",
+      "confianza": 0.388,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Definir securitySchemes y aplicar 'security' global en la especificación.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-061e2623a209"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/api/v1/endpoints/products.py",
+      "lenguaje": "python",
+      "linea": 126,
+      "rango": [
+        126,
+        129
+      ],
+      "descripcion": "Autorización a nivel de objeto ausente (BOLA/IDOR)",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A01:2025"
+      ],
+      "owasp_api_2023": [],
+      "cwe": "CWE-639",
+      "confianza": 0.383,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Verificar en cada petición que el recurso pertenece al usuario autenticado (filtro por propietario o política).",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-6c5629872be8"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/auth/auth.service.ts",
+      "lenguaje": "typescript",
+      "linea": 235,
+      "rango": [
+        234,
+        237
+      ],
+      "descripcion": "Verificación JWT defectuosa",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-347",
+      "confianza": 0.383,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Verificar firma, algoritmo fijo, expiración y audiencia; nunca aceptar alg=none.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-17e96c447862"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 269,
+      "rango": [
+        268,
+        297
+      ],
+      "descripcion": "Cross-Site Scripting (XSS)",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-79",
+      "confianza": 0.38,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Escapar/codificar la salida según contexto y usar motores de plantillas con auto-escape.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-9a9991c85f6a"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 368,
+      "rango": [
+        358,
+        380
+      ],
+      "descripcion": "Patrón asociado con: Inyección",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A05:2025"
+      ],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.374,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-57150ad0bff7"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 438,
+      "rango": [
+        426,
+        455
+      ],
+      "descripcion": "Datos sensibles en logs",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-532",
+      "confianza": 0.368,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "No registrar contraseñas, tokens ni PII; enmascarar valores y registrar eventos de seguridad relevantes.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-8a01fdec5055"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/auth/gmail-sender.service.ts",
+      "lenguaje": "typescript",
+      "linea": 93,
+      "rango": [
+        84,
+        95
+      ],
+      "descripcion": "Sin límites de recursos / paginación / rate limiting",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-770",
+      "confianza": 0.364,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Aplicar paginación con máximo, rate limiting y cuotas por cliente.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-c4217b269f0f"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 80,
+      "rango": [
+        76,
+        105
+      ],
+      "descripcion": "Credenciales o secretos embebidos",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-798",
+      "confianza": 0.353,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Mover secretos a variables de entorno o gestor de secretos y rotar los expuestos.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-64db8e543579"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 129,
+      "rango": [
+        121,
+        144
+      ],
+      "descripcion": "Credenciales o secretos embebidos",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-798",
+      "confianza": 0.342,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Mover secretos a variables de entorno o gestor de secretos y rotar los expuestos.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-2c68cfbcef2c"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/users/users.service.ts",
+      "lenguaje": "typescript",
+      "linea": 422,
+      "rango": [
+        422,
+        439
+      ],
+      "descripcion": "Verificación JWT defectuosa",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-347",
+      "confianza": 0.335,
+      "severidad": "Alta",
+      "origen_categoria": "mapeo CWE→OWASP (el modelo multietiqueta no superó el umbral)",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Verificar firma, algoritmo fijo, expiración y audiencia; nunca aceptar alg=none.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-9504a2642990"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/users/users.controller.ts",
+      "lenguaje": "typescript",
+      "linea": 157,
+      "rango": [
+        149,
+        159
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.334,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-55e67a54454e"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/docker-compose.product-db.yml",
+      "lenguaje": "compose",
+      "linea": 10,
+      "rango": [
+        1,
+        25
+      ],
+      "descripcion": "Datos sensibles en logs",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-532",
+      "confianza": 0.333,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "No registrar contraseñas, tokens ni PII; enmascarar valores y registrar eventos de seguridad relevantes.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-d3062a42db08"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/main.py",
+      "lenguaje": "python",
+      "linea": 35,
+      "rango": [
+        35,
+        39
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.327,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-4d4c034f2e73"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 644,
+      "rango": [
+        621,
+        650
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.325,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-52e2f6bc6819"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/main.ts",
+      "lenguaje": "typescript",
+      "linea": 71,
+      "rango": [
+        59,
+        88
+      ],
+      "descripcion": "Sin límites de recursos / paginación / rate limiting",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-770",
+      "confianza": 0.325,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Aplicar paginación con máximo, rate limiting y cuotas por cliente.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-12805c05bc9c"
+    },
+    {
+      "servicio": "orders",
+      "archivo": "order-service/src/main/java/ec/edu/espe/ordenes/seguridad/UsuarioAutenticado.java",
+      "lenguaje": "java",
+      "linea": 31,
+      "rango": [
+        30,
+        33
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.319,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-f7beddb205c4"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/auth/auth.service.ts",
+      "lenguaje": "typescript",
+      "linea": 112,
+      "rango": [
+        92,
+        120
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.312,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-c70871337adb"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/users/users.service.ts",
+      "lenguaje": "typescript",
+      "linea": 261,
+      "rango": [
+        255,
+        262
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.311,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-67b1aa324d87"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 96,
+      "rango": [
+        91,
+        120
+      ],
+      "descripcion": "Credenciales o secretos embebidos",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-798",
+      "confianza": 0.305,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Mover secretos a variables de entorno o gestor de secretos y rotar los expuestos.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-00b5dfba196c"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 113,
+      "rango": [
+        106,
+        135
+      ],
+      "descripcion": "Credenciales o secretos embebidos",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-798",
+      "confianza": 0.301,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Mover secretos a variables de entorno o gestor de secretos y rotar los expuestos.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-067c5f334764"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 454,
+      "rango": [
+        436,
+        465
+      ],
+      "descripcion": "API sin esquema de seguridad definido",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-306",
+      "confianza": 0.294,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Definir securitySchemes y aplicar 'security' global en la especificación.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-4781433230f1"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/core/config.py",
+      "lenguaje": "python",
+      "linea": 14,
+      "rango": [
+        11,
+        43
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.293,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-ff05993dec41"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 591,
+      "rango": [
+        591,
+        620
+      ],
+      "descripcion": "Cross-Site Scripting (XSS)",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-79",
+      "confianza": 0.291,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Escapar/codificar la salida según contexto y usar motores de plantillas con auto-escape.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-043026c29137"
+    },
+    {
+      "servicio": "orders",
+      "archivo": "order-service/src/main/java/ec/edu/espe/ordenes/seguridad/AutenticacionInterceptor.java",
+      "lenguaje": "java",
+      "linea": 20,
+      "rango": [
+        16,
+        23
+      ],
+      "descripcion": "Credenciales o secretos embebidos",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-798",
+      "confianza": 0.288,
+      "severidad": "Alta",
+      "origen_categoria": "mapeo CWE→OWASP (el modelo multietiqueta no superó el umbral)",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Mover secretos a variables de entorno o gestor de secretos y rotar los expuestos.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-90ae8fe5d115"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/user-roles/user-roles.service.ts",
+      "lenguaje": "typescript",
+      "linea": 75,
+      "rango": [
+        74,
+        95
+      ],
+      "descripcion": "Esquema permite propiedades sensibles escribibles",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-915",
+      "confianza": 0.287,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Usar additionalProperties:false y readOnly en campos sensibles (role, isAdmin).",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-02c353bb3ee4"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 64,
+      "rango": [
+        46,
+        75
+      ],
+      "descripcion": "Credenciales o secretos embebidos",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-798",
+      "confianza": 0.285,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Mover secretos a variables de entorno o gestor de secretos y rotar los expuestos.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-40a0d52d292d"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/main.ts",
+      "lenguaje": "typescript",
+      "linea": 30,
+      "rango": [
+        14,
+        43
+      ],
+      "descripcion": "Sin límites de recursos / paginación / rate limiting",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [
+        "API4:2023"
+      ],
+      "cwe": "CWE-770",
+      "confianza": 0.285,
+      "severidad": "Media",
+      "origen_categoria": "mapeo CWE→OWASP (el modelo multietiqueta no superó el umbral)",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Aplicar paginación con máximo, rate limiting y cuotas por cliente.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-3c854537bae9"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/crud/product_category.py",
+      "lenguaje": "python",
+      "linea": 80,
+      "rango": [
+        80,
+        82
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.281,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-3b673914988a"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/api/v1/endpoints/product_categories.py",
+      "lenguaje": "python",
+      "linea": 15,
+      "rango": [
+        1,
+        30
+      ],
+      "descripcion": "Cookie sin atributos de seguridad",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-614",
+      "confianza": 0.274,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Activar Secure, HttpOnly y SameSite en cookies de sesión.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-f6f88112d610"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/init_db.py",
+      "lenguaje": "python",
+      "linea": 9,
+      "rango": [
+        9,
+        12
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.271,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-a6f876fbc496"
+    },
+    {
+      "servicio": "(raíz/infraestructura)",
+      "archivo": "compose.yaml",
+      "lenguaje": "compose",
+      "linea": 60,
+      "rango": [
+        31,
+        60
+      ],
+      "descripcion": "Datos sensibles en logs",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A07:2025",
+        "A09:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-532",
+      "confianza": 0.27,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "No registrar contraseñas, tokens ni PII; enmascarar valores y registrar eventos de seguridad relevantes.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-7d7adba07094"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/auth/interfaces/jwt-payload/jwt-payload.interface.ts",
+      "lenguaje": "typescript",
+      "linea": 4,
+      "rango": [
+        1,
+        6
+      ],
+      "descripcion": "Credenciales o secretos embebidos",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-798",
+      "confianza": 0.269,
+      "severidad": "Alta",
+      "origen_categoria": "mapeo CWE→OWASP (el modelo multietiqueta no superó el umbral)",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Mover secretos a variables de entorno o gestor de secretos y rotar los expuestos.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-e3fae7c6edbc"
+    },
+    {
+      "servicio": "orders",
+      "archivo": "order-service/src/main/java/ec/edu/espe/ordenes/api/OrdenService.java",
+      "lenguaje": "java",
+      "linea": 149,
+      "rango": [
+        147,
+        155
+      ],
+      "descripcion": "Esquema permite propiedades sensibles escribibles",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-915",
+      "confianza": 0.264,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Usar additionalProperties:false y readOnly en campos sensibles (role, isAdmin).",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-b02fc32e2eb9"
+    },
+    {
+      "servicio": "orders",
+      "archivo": "order-service/src/main/java/ec/edu/espe/ordenes/api/OrdenController.java",
+      "lenguaje": "java",
+      "linea": 65,
+      "rango": [
+        65,
+        71
+      ],
+      "descripcion": "Autorización a nivel de función ausente",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-285",
+      "confianza": 0.26,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Exigir rol/permiso explícito en funciones administrativas (@PreAuthorize, guards, middleware de roles).",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-35728b401d89"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/crud/product_category.py",
+      "lenguaje": "python",
+      "linea": 63,
+      "rango": [
+        54,
+        65
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.259,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-4d15ec858dc4"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/auth/strategies/jwt.strategy/jwt.strategy.ts",
+      "lenguaje": "typescript",
+      "linea": 73,
+      "rango": [
+        53,
+        82
+      ],
+      "descripcion": "Credenciales o secretos embebidos",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-798",
+      "confianza": 0.255,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Mover secretos a variables de entorno o gestor de secretos y rotar los expuestos.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-17823ef2b9dd"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/crud/product_category.py",
+      "lenguaje": "python",
+      "linea": 51,
+      "rango": [
+        42,
+        53
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.253,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-ee562a678f3b"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/users/users.controller.ts",
+      "lenguaje": "typescript",
+      "linea": 142,
+      "rango": [
+        140,
+        144
+      ],
+      "descripcion": "Verificación JWT defectuosa",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-347",
+      "confianza": 0.246,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Verificar firma, algoritmo fijo, expiración y audiencia; nunca aceptar alg=none.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-3489d24855b8"
+    },
+    {
+      "servicio": "orders",
+      "archivo": "order-service/src/main/java/ec/edu/espe/ordenes/OrdenesApplication.java",
+      "lenguaje": "java",
+      "linea": 30,
+      "rango": [
+        28,
+        33
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.242,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-dc770ee98c9e"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/crud/category.py",
+      "lenguaje": "python",
+      "linea": 10,
+      "rango": [
+        10,
+        17
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.238,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-b418f74061c2"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/crud/product.py",
+      "lenguaje": "python",
+      "linea": 19,
+      "rango": [
+        19,
+        26
+      ],
+      "descripcion": "Inyección SQL",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A05:2025"
+      ],
+      "owasp_api_2023": [],
+      "cwe": "CWE-89",
+      "confianza": 0.236,
+      "severidad": "Alta",
+      "origen_categoria": "mapeo CWE→OWASP (el modelo multietiqueta no superó el umbral)",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Usar consultas parametrizadas / ORM y nunca concatenar entrada del usuario en SQL.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-9eae61d43968"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/menus/menus.service.ts",
+      "lenguaje": "typescript",
+      "linea": 62,
+      "rango": [
+        62,
+        71
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.235,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-4617e2681b5e"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 318,
+      "rango": [
+        317,
+        345
+      ],
+      "descripcion": "API sin esquema de seguridad definido",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-306",
+      "confianza": 0.231,
+      "severidad": "Alta",
+      "origen_categoria": "mapeo CWE→OWASP (el modelo multietiqueta no superó el umbral)",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Definir securitySchemes y aplicar 'security' global en la especificación.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-9452fefc4d41"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/crud/product.py",
+      "lenguaje": "python",
+      "linea": 48,
+      "rango": [
+        48,
+        53
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.228,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-df1e62606e31"
+    },
+    {
+      "servicio": "orders",
+      "archivo": "order-service/src/main/java/ec/edu/espe/ordenes/seguridad/AutenticacionInterceptor.java",
+      "lenguaje": "java",
+      "linea": 35,
+      "rango": [
+        28,
+        40
+      ],
+      "descripcion": "Verificación JWT defectuosa",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-347",
+      "confianza": 0.224,
+      "severidad": "Alta",
+      "origen_categoria": "mapeo CWE→OWASP (el modelo multietiqueta no superó el umbral)",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Verificar firma, algoritmo fijo, expiración y audiencia; nunca aceptar alg=none.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Requiere verificación",
+      "id": "VM-5ed625b0bcaa"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/crud/product.py",
+      "lenguaje": "python",
+      "linea": 14,
+      "rango": [
+        11,
+        18
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.224,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-b856eae0e537"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/crud/product_category.py",
+      "lenguaje": "python",
+      "linea": 11,
+      "rango": [
+        8,
+        15
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.224,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-ba4141ea5d17"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/models/product.py",
+      "lenguaje": "python",
+      "linea": 19,
+      "rango": [
+        1,
+        24
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.224,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-60cbd3591427"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/roles/roles.service.ts",
+      "lenguaje": "typescript",
+      "linea": 117,
+      "rango": [
+        116,
+        123
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.224,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-d3c44b2fbe21"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/crud/category.py",
+      "lenguaje": "python",
+      "linea": 18,
+      "rango": [
+        18,
+        25
+      ],
+      "descripcion": "Inyección SQL",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-89",
+      "confianza": 0.223,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Usar consultas parametrizadas / ORM y nunca concatenar entrada del usuario en SQL.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-d9b010dbdb9f"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 396,
+      "rango": [
+        376,
+        405
+      ],
+      "descripcion": "API sin esquema de seguridad definido",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-306",
+      "confianza": 0.223,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Definir securitySchemes y aplicar 'security' global en la especificación.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-f48177ee5bc6"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 138,
+      "rango": [
+        136,
+        165
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.218,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-e9c112ed54b6"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/models/product_category.py",
+      "lenguaje": "python",
+      "linea": 8,
+      "rango": [
+        1,
+        21
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.217,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-fb64c7227cdb"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/roles/roles.controller.ts",
+      "lenguaje": "typescript",
+      "linea": 131,
+      "rango": [
+        124,
+        134
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.216,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-7d1e5cfeb67a"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/database/seed.ts",
+      "lenguaje": "typescript",
+      "linea": 231,
+      "rango": [
+        212,
+        241
+      ],
+      "descripcion": "API sin esquema de seguridad definido",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-306",
+      "confianza": 0.215,
+      "severidad": "Alta",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Puede exponer datos, saltar controles de acceso o comprometer credenciales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Definir securitySchemes y aplicar 'security' global en la especificación.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-2d5bf93b0d86"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/main.py",
+      "lenguaje": "python",
+      "linea": 13,
+      "rango": [
+        1,
+        34
+      ],
+      "descripcion": "Cross-Site Scripting (XSS)",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "CWE-79",
+      "confianza": 0.214,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Escapar/codificar la salida según contexto y usar motores de plantillas con auto-escape.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-6620731031a2"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/crud/category.py",
+      "lenguaje": "python",
+      "linea": 47,
+      "rango": [
+        47,
+        52
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.212,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-b04862ca6a51"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/users/users.service.ts",
+      "lenguaje": "typescript",
+      "linea": 333,
+      "rango": [
+        333,
+        342
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.211,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-84e8078c9e42"
+    },
+    {
+      "servicio": "users-seed",
+      "archivo": "ms-users-nestjs/src/menus/menus.service.ts",
+      "lenguaje": "typescript",
+      "linea": 30,
+      "rango": [
+        28,
+        45
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.21,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-1369805135d1"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 117,
+      "rango": [
+        106,
+        135
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.209,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-2e801d17e472"
+    },
+    {
+      "servicio": "orders",
+      "archivo": "order-service/src/main/java/ec/edu/espe/ordenes/api/Dtos.java",
+      "lenguaje": "java",
+      "linea": 27,
+      "rango": [
+        24,
+        28
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.202,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-d5a03ad66ef9"
+    },
+    {
+      "servicio": "products",
+      "archivo": "product-service/app/db/seed.py",
+      "lenguaje": "python",
+      "linea": 444,
+      "rango": [
+        441,
+        466
+      ],
+      "descripcion": "Patrón sospechoso sin evidencia suficiente para asignar categoría",
+      "evidencia": "Línea señalada por el modelo; contenido omitido por privacidad",
+      "owasp_top10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": "",
+      "confianza": 0.201,
+      "severidad": "Media",
+      "origen_categoria": "modelo",
+      "severidad_justificacion": "Debilita defensas o amplía la superficie de ataque; requiere condiciones adicionales. Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+      "recomendacion": "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada.",
+      "tipo_hallazgo": "potencial",
+      "estado": "Pendiente de revisión",
+      "id": "VM-fe3190aa8302"
+    }
+  ],
+  "archivos_modificados_evaluados": [
+    ".github/CODEOWNERS"
+  ],
+  "hallazgos_bloqueantes": 0
+}

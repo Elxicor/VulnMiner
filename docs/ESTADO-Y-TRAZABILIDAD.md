@@ -11,8 +11,12 @@ La especificación académica es `proyecto_integrador_segundo_parciall (1).pdf` 
 | Inferencia | TF-IDF de tokens y características manuales, modelo multietiqueta y clasificador de tipo. El modelo participa en el escaneo. |
 | Riesgo | Dependencia de ejemplos sintéticos. Se fijó `scikit-learn==1.9.1` para coincidir con el artefacto. Una evaluación exploratoria separada por plantilla obtuvo F1 binario 0.7134 (regresión logística) y 0.7446 (SVM lineal), muy por debajo de la métrica declarada original; no son comparaciones directas porque el modelo original es multietiqueta y usó otra partición. Ver `docs/evaluacion_agrupada.json`. Sigue sin existir prueba de generalización en repositorios reales. |
 | CLI original | `scan` devolvía 0 incluso con hallazgos. Corregido localmente. |
-| SecureShop | Gateway Traefik, usuarios NestJS, productos Python, órdenes Java. Escaneo inicial: 97 filas y salida 1. Triaje actual: 6 filas de contraseña demo real (una duplicada), 13 falsos positivos comprobados y 78 pendientes. Ver `docs/evaluacion/TRIAJE-SECURESHOP.md`. La corrección de duplicados en ventanas solapadas produjo 93 hallazgos únicos en el análisis posterior de la rama de remediación, que sigue bloqueado. |
+| SecureShop | Gateway Traefik, usuarios NestJS, productos Python, órdenes Java. Escaneo inicial: 97 filas y salida 1. Triaje actual: 6 filas de contraseña demo real (una duplicada), 31 falsos positivos comprobados y 60 pendientes. Ver `docs/evaluacion/TRIAJE-SECURESHOP.md`. La corrección de duplicados en ventanas solapadas produjo 93 hallazgos únicos en el análisis posterior de la rama de remediación, que sigue bloqueado. |
 | Pruebas | `pytest`: 11 aprobadas localmente y en GitHub Actions. Última medición de cobertura antes de las pruebas adicionales: total 29 % incluyendo código heredado y entrenamiento; CLI nueva 70 %, política 81 %. Está por debajo del objetivo >80 % de componentes críticos. |
+
+## Corrección diferencial v1.0.1
+
+El workflow reutilizable invoca ahora `--mode diff` y obtiene el historial Git necesario. La CLI conserva `hallazgos_preexistentes` en el reporte y decide el bloqueo a partir de los archivos modificados; fallos del modelo o cobertura obligatoria siguen dando código 2. Prueba local con la comparación del PR #5: solo `.github/CODEOWNERS` modificado, 123 archivos evaluados, 92 hallazgos preexistentes visibles, 0 hallazgos atribuidos al PR, resultado PASS. Esta prueba local no equivale todavía a un check exitoso en GitHub.
 
 ## Matriz de requisitos del PDF
 

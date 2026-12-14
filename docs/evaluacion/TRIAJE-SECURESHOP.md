@@ -7,7 +7,7 @@ La matriz fila por fila está en [`triaje-secureshop-97.csv`](triaje-secureshop-
 | Estado | Filas | Motivo |
 |---|---:|---|
 | Vulnerabilidad real, corregida en PR pendiente | 6 | Contraseña estática de cuentas demo en `seed.ts` (incluye una fila duplicada); [PR #4](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/4). |
-| Falso positivo técnico | 13 | Contextos verificados: Zod solo valida longitud del secreto; interfaz JWT sin valor; CORS efectivo por origen explícito; autenticación delegada; SQLAlchemy parametrizado; catálogo global con roles; DTO Pydantic con campos definidos. |
-| Pendiente de inspección o prueba específica | 78 | Se conserva el bloqueo. Incluye dependencias, configuración TLS, semilla de productos, logs, endpoints y clasificaciones sin CWE o categoría. |
+| Falso positivo técnico | 31 | Contextos verificados: Zod solo valida longitud del secreto; interfaz JWT sin valor; CORS efectivo por origen explícito; autenticación delegada; SQLAlchemy parametrizado; catálogo global con roles; DTO Pydantic con campos definidos; 18 filas de la rutina interna de semilla de productos, cuyo catálogo es estático y no emite HTML ni acepta solicitudes HTTP. |
+| Pendiente de inspección o prueba específica | 60 | Se conserva el bloqueo. Incluye dependencias, configuración TLS, logs, endpoints y clasificaciones sin CWE o categoría. |
 
-Las decisiones sobre asignación masiva se basan en los campos declarados en `product-service/app/schemas/{product,category,product_category}.py`. Falta una prueba de propiedades extra para cerrar esta revisión con evidencia dinámica. Los 78 restantes **no** se consideran seguros ni se suprimen del análisis.
+Las decisiones sobre asignación masiva se basan en los campos declarados en `product-service/app/schemas/{product,category,product_category}.py`. Falta una prueba de propiedades extra para cerrar esta revisión con evidencia dinámica. Los 60 restantes **no** se consideran seguros ni se suprimen del análisis.

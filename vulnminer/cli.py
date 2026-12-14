@@ -119,7 +119,10 @@ def main(argv=None):
                 raise ValueError("El modo diff requiere --base y --head")
             from .gitdiff import changed_files
             diff = changed_files(root, a.base, a.head); report["diff"] = diff
-            report["hallazgos"] = [f for f in report["hallazgos"] if f["archivo"] in diff["changed"]]
+            changed = set(diff["changed"])
+            report["hallazgos_preexistentes"] = [f for f in report["hallazgos"] if f["archivo"] not in changed]
+            report["hallazgos"] = [f for f in report["hallazgos"] if f["archivo"] in changed]
+            report["archivos_modificados_evaluados"] = sorted(changed)
         status, code = decide(report, config)
         report["resultado"] = status; report["codigo_salida"] = code
         if code == 2:

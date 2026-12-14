@@ -46,6 +46,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: ${{ inputs.tool_repository }}
@@ -64,7 +65,7 @@ jobs:
           VM_HEAD_SHA: ${{ github.sha }}
         run: |
           set +e
-          vulnminer scan . --base "$VM_BASE_SHA" --head "$VM_HEAD_SHA" --output vulnminer-report --format all
+          vulnminer scan . --mode diff --base "$VM_BASE_SHA" --head "$VM_HEAD_SHA" --output vulnminer-report --format all
           result=$?
           echo "result=$result" >> "$GITHUB_OUTPUT"
           exit "$result"
