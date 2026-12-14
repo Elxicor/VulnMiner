@@ -11,6 +11,8 @@ Salidas: **0** análisis aprobado, **1** hallazgos bloqueantes, **2** error o co
 
 Las categorías de [OWASP Top 10:2025](https://top10.owasp.org/2025/0x00_2025-Introduction/) y [OWASP API Security Top 10:2023](https://api-security.owasp.org/editions/2023/en/0x11-t10/) están representadas; su presencia en la taxonomía **no prueba** detección completa. El conjunto original comparte 348 IDs de plantilla entre entrenamiento y prueba. La evaluación separada por plantilla está en `docs/evaluacion_agrupada.json`.
 
+**Licencia:** GPL-2.0-only. La [atribución de OWASP Benchmark](NOTICE.md) y la [Dataset Card](docs/DATASET-CARD.md) describen origen y limitaciones del conjunto distribuido.
+
 Entrega principal del proyecto. Conserva las cinco fases SEMMA en notebooks separados. El informe académico se entrega aparte. No se incluyen entornos virtuales ni librerías instaladas; `requirements.txt` enumera los paquetes necesarios.
 
 ## Archivos principales
