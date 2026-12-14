@@ -197,6 +197,17 @@ class Scanner:
         for f in findings:
             key = f"{f['archivo']}:{f['linea']}:{f['cwe']}:{f['descripcion']}"
             f["id"] = "VM-" + hashlib.sha256(key.encode()).hexdigest()[:12]
+        # Las ventanas de contexto pueden solaparse. Un mismo punto y debilidad
+        # conserva la predicción de mayor confianza, sin duplicar el hallazgo.
+        unique = {}
+        for finding in findings:
+            unique.setdefault(finding["id"], finding)
+        findings = list(unique.values())
+        for data in per_service.values():
+            data["hallazgos"] = 0
+        for finding in findings:
+            if finding["servicio"] in per_service:
+                per_service[finding["servicio"]]["hallazgos"] += 1
         by_cat = {}
         for f in findings:
             for c in f["owasp_top10_2025"] + f["owasp_api_2023"]:
