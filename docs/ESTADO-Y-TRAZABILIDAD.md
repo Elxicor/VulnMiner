@@ -1,6 +1,6 @@
 # Estado verificable y trazabilidad (14-12-2026)
 
-La especificación académica es `proyecto_integrador_segundo_parciall (1).pdf` (17 páginas). **Este documento no certifica cumplimiento total.** VulnMiner está publicado bajo GPL-2.0 en [Elxicor/VulnMiner](https://github.com/Elxicor/VulnMiner), versión `v1.0.0` (`2c3167949831f4cca62eaef4bb0ddaa14498d1da`). Pasó [selftest y acción compuesta](https://github.com/Elxicor/VulnMiner/actions/runs/49347443263). El [segundo consumidor independiente](https://github.com/Elxicor/VulnMiner-Consumer-Demo/actions/runs/49348293519) ejecutó con éxito el workflow `workflow_call` genérico. En SecureShop se activó el [ruleset ESPE](https://github.com/Elxicor/Repositorio_Test_Proyecto/rules/29501496) sobre `dev`, `test` y `main`; un push directo a `dev` fue rechazado por GitHub con `GH013`. El [PR E03](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/1) está en ejecución; su veredicto final sigue pendiente.
+La especificación académica es `proyecto_integrador_segundo_parciall (1).pdf` (17 páginas). **Este documento no certifica cumplimiento total.** VulnMiner está publicado bajo GPL-2.0 en [Elxicor/VulnMiner](https://github.com/Elxicor/VulnMiner), versión `v1.0.0` (`2c3167949831f4cca62eaef4bb0ddaa14498d1da`). Pasó [selftest y acción compuesta](https://github.com/Elxicor/VulnMiner/actions/runs/49347443263). El [segundo consumidor independiente](https://github.com/Elxicor/VulnMiner-Consumer-Demo/actions/runs/49348293519) ejecutó con éxito el workflow `workflow_call` genérico. En SecureShop se activó el [ruleset ESPE](https://github.com/Elxicor/Repositorio_Test_Proyecto/rules/29501496) sobre `dev`, `test` y `main`; un push directo a `dev` fue rechazado por GitHub con `GH013`. Los PRs [E03](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/1) y [E04](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/3) quedaron bloqueados. El [PR #2](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/2) pasó compilación, unitarias y stack en [GitHub Actions](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49350898663), pero el escáner aún bloquea por hallazgos. El [PR #4](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/4) corrige la contraseña fija de cuentas de demostración. @Dval05 ya aceptó la invitación; @DavidPilaguano continúa pendiente. @Dval05 abrió el [PR #5](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/5) de CODEOWNERS, pendiente de revisión y del escáner.
 
 ## Línea base
 
@@ -11,7 +11,7 @@ La especificación académica es `proyecto_integrador_segundo_parciall (1).pdf` 
 | Inferencia | TF-IDF de tokens y características manuales, modelo multietiqueta y clasificador de tipo. El modelo participa en el escaneo. |
 | Riesgo | Dependencia de ejemplos sintéticos. Se fijó `scikit-learn==1.9.1` para coincidir con el artefacto. Una evaluación exploratoria separada por plantilla obtuvo F1 binario 0.7134 (regresión logística) y 0.7446 (SVM lineal), muy por debajo de la métrica declarada original; no son comparaciones directas porque el modelo original es multietiqueta y usó otra partición. Ver `docs/evaluacion_agrupada.json`. Sigue sin existir prueba de generalización en repositorios reales. |
 | CLI original | `scan` devolvía 0 incluso con hallazgos. Corregido localmente. |
-| SecureShop | Gateway Traefik, usuarios NestJS, productos Python, órdenes Java. Escaneo local: 97 hallazgos potenciales y salida 1. Requieren revisión manual. |
+| SecureShop | Gateway Traefik, usuarios NestJS, productos Python, órdenes Java. Escaneo inicial: 97 filas y salida 1. Triaje actual: 6 filas de contraseña demo real (una duplicada), 13 falsos positivos comprobados y 78 pendientes. Ver `docs/evaluacion/TRIAJE-SECURESHOP.md`. La corrección de duplicados en ventanas solapadas produjo 93 hallazgos únicos en el análisis posterior de la rama de remediación, que sigue bloqueado. |
 | Pruebas | `pytest`: 11 aprobadas localmente y en GitHub Actions. Última medición de cobertura antes de las pruebas adicionales: total 29 % incluyendo código heredado y entrenamiento; CLI nueva 70 %, política 81 %. Está por debajo del objetivo >80 % de componentes críticos. |
 
 ## Matriz de requisitos del PDF
@@ -24,7 +24,7 @@ Estado: **Local** = implementado y comprobado localmente; **Parcial** = código 
 | R02 | 4.1/p3 | GitHub como repositorio | VulnMiner y SecureShop | Repositorio público VulnMiner y remotos Git | Local y GitHub |
 | R03 | 4.1/p3 | Modelo SEMMA integrado | `vulnminer/scanner.py`, notebooks | Escaneos locales | Local |
 | R04 | 4.1/p3 | GitHub Actions | `.github/workflows/selftest.yml`, `security.yml` | [Selftest](https://github.com/Elxicor/VulnMiner/actions/runs/49347443263) y [workflow reutilizable en segundo consumidor](https://github.com/Elxicor/VulnMiner-Consumer-Demo/actions/runs/49348293519) | GitHub: genérico verificado; ESPE pendiente |
-| R05 | 4.1/p3 | Telegram Bot API | `vulnminer/telegram.py` | Sin secretos ni envío real | Parcial |
+| R05 | 4.1/p3 | Telegram Bot API | Job `notify` del workflow reutilizable | [Paso de Telegram en GitHub Actions](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49400532845/job/152049167162) concluyó `success`; falta evidencia visual del chat | GitHub: llamada API verificada, entrega visual pendiente |
 | R06 | 4.1/p3 | Comunicación de componentes | `vulnminer/cli.py` | Escaneo local | Parcial |
 | R07 | 4.1/p3 | Trazabilidad de cambios y decisiones | `vulnminer/gitdiff.py`, reporte JSON | Sin PR real | Parcial |
 | R08 | 4.2/p4 | Prohibir push directo a dev/test/main | Ruleset remoto | [Ruleset activo](https://github.com/Elxicor/Repositorio_Test_Proyecto/rules/29501496); push directo a `dev` rechazado `GH013` | GitHub: `dev` probado; `test`/`main` configurados |
@@ -45,11 +45,11 @@ Estado: **Local** = implementado y comprobado localmente; **Parcial** = código 
 | R23 | 4.3/p7 | Error del análisis bloquea | `cli.py` | `test_error_keeps_report` | Local |
 | R24 | 4.3/p7 | Conservar reportes | `cli.py` | `test_error_keeps_report` | Local |
 | R25 | 4.4/p8 | Pipeline: evento, ramas, checkout, entorno, diff, modelo, política, pruebas, artefactos, notificación, checks | `.github/workflows/security.yml` | Solo escaneo y artefacto implementados; faltan controles | Parcial |
-| R26 | Tabla 2/p9 | DEV: compilación, unitarias, integración, reportes, notificación | Consumidor SecureShop | No conectado | Pendiente |
+| R26 | Tabla 2/p9 | DEV: compilación, unitarias, integración, reportes, notificación | Consumidor SecureShop | [PR #2](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49350898663): build y stack exitosos; escáner y gate fallaron por hallazgos; notificación aislada ejecutada | Parcial |
 | R27 | Tabla 2/p9 | TEST añade funcional, API, autenticación y autorización | Consumidor SecureShop | No conectado | Pendiente |
 | R28 | Tabla 2/p9 | MAIN añade validación final | Consumidor SecureShop | No conectado | Pendiente |
-| R29 | 4.5/p10-11 | Mensaje Telegram y secretos | `telegram.py`, job `notify` | Sin envío real | Parcial |
-| R30 | Tabla 3/p12 | E01–E12 | `docs/ESCENARIOS.md` | Sin PRs/ejecuciones remotas | Pendiente |
+| R29 | 4.5/p10-11 | Mensaje Telegram y secretos | `telegram.py`, job `notify` | Secretos instalados por usuario; [paso remoto](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49400532845/job/152049167162) success; sin captura de chat | Parcial |
+| R30 | Tabla 3/p12 | E01–E12 | `docs/ESCENARIOS.md` | E03, E04 y E11 con bloqueo remoto; otros escenarios pendientes | Parcial |
 | R31 | 6/p15 | Entregables y evidencia | Carpeta proyecto | No está completa | Parcial |
 | R32 | Tablas 4-5/p16 | Defensa tecnológica e individual | `docs/ESTADO-Y-TRAZABILIDAD.md` | Defensa individual aún no realizada | Pendiente |
 
