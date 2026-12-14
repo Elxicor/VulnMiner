@@ -2,7 +2,7 @@
 
 ## Resumen y alcance
 
-VulnMiner pasó de una entrega SEMMA con CLI de escaneo a un paquete con política de bloqueo, integridad del modelo, análisis diferencial básico, reportes JSON/HTML/SARIF, Docker, acción y workflow reutilizables preliminares. Se publicó en [GitHub](https://github.com/Elxicor/VulnMiner), bajo GPL-2.0, y la acción compuesta y las pruebas pasaron en [GitHub Actions](https://github.com/Elxicor/VulnMiner/actions/runs/49347072612). **No cumple todavía íntegramente la especificación académica.** No se realizaron PRs de escenarios, rulesets ni envíos reales de Telegram. La entrega académica depende de completar y verificar esos controles.
+VulnMiner pasó de una entrega SEMMA con CLI de escaneo a un paquete con política de bloqueo, integridad del modelo, análisis diferencial, reportes JSON/HTML/SARIF, Docker, acción y workflow reutilizables. Se publicó en [GitHub](https://github.com/Elxicor/VulnMiner) bajo GPL-2.0-only; v1.0.1 corresponde a `bee4bcb5854a7ba87bd6e679d70c179672658307`. La acción compuesta y las pruebas pasaron en [GitHub Actions](https://github.com/Elxicor/VulnMiner/actions/runs/49347443263). El [segundo consumidor](https://github.com/Elxicor/VulnMiner-Consumer-Demo/actions/runs/49348293519) ejecutó el workflow reutilizable. **No cumple todavía íntegramente la especificación académica**: faltan escenarios remotos y verificaciones de promoción.
 
 ## Estado original y cambios
 
@@ -18,11 +18,11 @@ flowchart LR
   F --> M[Modelo SEMMA con SHA-256]
   M --> P[Política]
   P --> J[JSON / HTML / SARIF]
-  J --> G[GitHub Actions, prototipo]
-  J --> T[Telegram, módulo local]
+  J --> G[GitHub Actions]
+  J --> T[Telegram, job aislado]
 ```
 
-El workflow remoto todavía no está conectado a SecureShop ni ejecuta todos los controles de la Tabla 2. Los secretos no se utilizaron durante las pruebas locales.
+SecureShop ejecuta el workflow reutilizable y controles de compilación, pruebas unitarias, stack, API, autenticación y autorización. El [ruleset](https://github.com/Elxicor/Repositorio_Test_Proyecto/rules/29501496) exige `espe-gate` y revisión de CODEOWNERS. Los secretos de Telegram se usan solo en el job de notificación, separado del checkout del PR.
 
 ## Modelo y dataset
 
@@ -32,7 +32,7 @@ El artefacto original declara F1 macro 0.9586 y F1 micro 0.9829. La auditoría d
 
 Se ejecutaron pruebas de ramas, reportes de error, integridad, configuración inválida, códigos 0/2, Git diff y fallo de Telegram simulado. En la última ejecución hubo 11 pruebas aprobadas localmente y en GitHub Actions; el reporte JSON de SecureShop pasó el esquema JSON. El escaneo de SecureShop produjo 97 hallazgos potenciales, código 1; el segundo consumidor local produjo 0 hallazgos, código 0. Docker ejecutó el escaneo de SecureShop y devolvió 1. El wheel se construyó y pudo importarse desde un directorio externo. La cobertura total medida antes de las últimas pruebas fue 29 %, por debajo del objetivo.
 
-Los escenarios E01–E12 permanecen **pendientes de evidencia real**. Ver `docs/ESCENARIOS.md`. No se realizaron pushes directos de prueba ni se enviaron mensajes de Telegram.
+E03, E04 y E11 tienen evidencia de bloqueo real; los demás se mantienen pendientes hasta verificar los controles y resultados en GitHub. Un push directo a `dev` fue rechazado con `GH013`. Ver `docs/ESCENARIOS.md`. El usuario verificó el bot por PowerShell y el paso de notificación de un run remoto terminó correctamente; no se conservó aún captura del chat.
 
 ## OWASP y limitaciones
 
@@ -40,7 +40,7 @@ La taxonomía representa las diez categorías de Top 10:2025 y las diez de API S
 
 ## Repositorios y acciones externas necesarias
 
-SecureShop conserva `origin` hacia `Elxicor/Repositorio_Test_Proyecto`; se crearon las ramas `dev` y `test` a partir de `main`, todavía sin protección. VulnMiner no tenía repositorio Git al inicio y ahora está publicado. Para completar la tarea se requiere conectar SecureShop al workflow versionado, proteger ramas, configurar checks y revisiones requeridos, habilitar notificación con secretos y ejecutar E01–E12 con URLs y SHAs reales. El `gh` CLI no estaba disponible. No se modificó el código de SecureShop ni su visibilidad.
+SecureShop usa `Elxicor/Repositorio_Test_Proyecto`; `dev`, `test` y `main` están protegidas por el ruleset 29501496. El PR #5 de CODEOWNERS incorpora VulnMiner v1.0.1, Maven y espera del stack; requiere renovación de revisión humana tras los commits. PR #4 corrige una contraseña demo fija; PR #6 actualiza dependencias de producción. Falta ejecutar las promociones y escenarios pendientes con URLs, SHAs y reportes. `gh` CLI no está disponible; las consultas se realizan con GitHub API.
 
 ## Comandos de reproducción
 
@@ -56,9 +56,13 @@ docker build -t vulnminer:local .
 
 ## Inventario de entregables
 
-Código en `vulnminer/`; modelo y manifiesto en `vulnminer/model_store/`; cinco notebooks en `notebooks/`; dataset en `data/`; wheel en `dist/`; workflow en `.github/workflows/security.yml`; acción en `action.yml`; Dockerfile en raíz; reportes locales en `reportes/`; esquema en `schemas/`; pruebas en `tests/`; documentación en `docs/`. No existen evidencias remotas de GitHub ni Telegram.
+Código en `vulnminer/`; modelo y manifiesto en `vulnminer/model_store/`; cinco notebooks en `notebooks/`; dataset en `data/`; wheel en `dist/`; workflow en `.github/workflows/security.yml`; acción en `action.yml`; Dockerfile en raíz; reportes locales en `reportes/`; esquema en `schemas/`; pruebas en `tests/`; evidencias GitHub en `docs/evidence/`. Faltan pruebas remotas de varios escenarios y acuse visual de Telegram.
 
 ## Criterios del docente (Tablas 4 y 5)
+
+Actualización de cierre: [PR #6](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/6) y [PR #11](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/11) se integraron con checks exitosos. [PR #13](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/13) tiene `espe-gate` exitoso en [run 49408642237](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49408642237) y sigue abierto. [E08](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49408138497) confirmó error de integridad y salida 2. [E12](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49408424289) confirmó gate bloqueado con Chat ID inválido; el log de notificación requiere acceso autenticado. El [registro completo](ESCENARIOS.md) distingue evidencias verificadas y pendientes. Las afirmaciones antiguas de este informe deben leerse con esta actualización.
+
+Acciones pendientes indispensables: integrar PR #13 tras verificar que continúa aprobado; descargar el log de `vulnminer / notify` del run E12 para comprobar el error HTTP; registrar el check independiente `policy-guard` como obligatorio si se exige protección efectiva de archivos críticos sin revisión humana; obtener evidencia visual auténtica de Telegram si la defensa la requiere. No se ha desactivado el ruleset ni se han integrado ramas de fallos controlados.
 
 | Criterio | Máximo | Evidencia disponible | Estado |
 |---|---:|---|---|

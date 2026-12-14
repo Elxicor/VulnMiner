@@ -1,6 +1,6 @@
 # VulnMiner — Código y cinco notebooks SEMMA
 
-> **Estado de entrega (14-12-2026):** motor local funcional y empaquetado; integración académica en GitHub y Telegram todavía sin verificación real. Consulte [estado y trazabilidad](docs/ESTADO-Y-TRAZABILIDAD.md), [evaluación agrupada](docs/evaluacion_agrupada.json), [escenarios](docs/ESCENARIOS.md) y [guía de integración](docs/INTEGRACION.md) antes de presentarlo como solución completa.
+> **Estado de entrega (14-12-2026):** [v1.0.1](https://github.com/Elxicor/VulnMiner/tree/v1.0.1) empaquetado e integrado con [SecureShop](https://github.com/Elxicor/Repositorio_Test_Proyecto). E01 y E06 se integraron tras checks exitosos; E07 pasó checks y espera merge. E12 conserva el bloqueo, pero falta acceso al log de Telegram. Consulte [trazabilidad](docs/ESTADO-Y-TRAZABILIDAD.md), [escenarios](docs/ESCENARIOS.md), [integración](docs/INTEGRACION.md) y [defensa](docs/DEFENSA-Y-DEMO.md). La entrega aún tiene pendientes explícitos.
 
 ```sh
 python -m pip install .
