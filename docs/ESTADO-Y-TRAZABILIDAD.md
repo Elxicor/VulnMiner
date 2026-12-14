@@ -28,6 +28,8 @@ La [ejecución remota del PR #5](https://github.com/Elxicor/Repositorio_Test_Pro
 
 **Actualización E07/E12:** [PR #13](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/13) se integró a `main` con merge SHA `543514f8830ba833bf94321a0bd8289e84b4541b`; [E12](evidence/E12-telegram-log-extract.txt) tiene log autenticado de fallo y gate bloqueado. Véase [evidencia Telegram consolidada](evidence/TELEGRAM-CONSOLIDADO.md).
 
+**Cierre de `policy-guard` (14-12-2026):** GitHub anotó que el `startup_failure` se debía a la política predeterminada que bloquea `pull_request_target` en repositorios públicos. Se creó la política de Actions 33176, activa y limitada a `.github/workflows/policy-guard.yml`. La [ejecución 49412733359](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49412733359) pasó para el PR #9 sin archivos protegidos; la [ejecución 49412838955](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49412838955) falló para el PR #12 que modifica `.github/workflows/espe-security.yml`. El ruleset 29501496 mantiene `espe-gate` y `policy-guard` como checks obligatorios, con política estricta y sin bypass. Las notas anteriores sobre `startup_failure` describen el estado previo a esta corrección.
+
 **NO CUMPLIDO:** evaluación exhaustiva de 60 hallazgos pendientes del escaneo histórico y evidencia de cobertura completa de todas las categorías OWASP. Estas limitaciones no se presentan como requisitos verificados.
 
 ## Matriz de requisitos del PDF
@@ -49,9 +51,9 @@ Estado: **Local** = implementado y comprobado localmente; **Parcial** = código 
 | R11 | 4.2/p4 | Validar ramas origen/destino | `vulnminer/branches.py` | `test_branch_matrix` | Local |
 | R12 | 4.2/p4 | Impedir salto de etapas | `vulnminer/branches.py`, workflow reutilizable | PR E03 y E04: `branches` y gate fallaron; ruleset bloqueó | GitHub para E03/E04; E05 pendiente |
 | R13 | 4.2/p4 | Evitar bypass | Ruleset remoto | API confirma lista de bypass vacía; push del propietario rechazado | GitHub: verificado para push a `dev` |
-| R14 | 4.2/p4 | Configurar checks requeridos | Ruleset remoto | API confirma `espe-gate` y `policy-guard`, política estricta, cero bypass; [snapshot](evidence/E07-ruleset-policy-guard.json) | GitHub: configurado; `policy-guard` con `startup_failure` |
+| R14 | 4.2/p4 | Configurar checks requeridos | Ruleset remoto | API confirma `espe-gate` y `policy-guard`, política estricta, cero bypass; [snapshot](evidence/E07-ruleset-policy-guard.json) | Cumplido y verificado en GitHub |
 | R15 | 4.2/p4 | Reejecutar al incorporar commits | Evento `pull_request synchronize` en consumidor | Sin ejecución remota | Pendiente |
-| R16 | 4.2/p4 | Proteger pipeline y modelo | `policy-guard.yml`, ruleset remoto | Check obligatorio configurado; [primer run](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49411136919) no arrancó | Implementado, pendiente de verificación operativa |
+| R16 | 4.2/p4 | Proteger pipeline y modelo | `policy-guard.yml`, política de Actions 33176, ruleset remoto | [Cambio ordinario aprobado](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49412733359); [workflow modificado bloqueado](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49412838955) | Cumplido y verificado en GitHub |
 | R17 | 4.3/p6 | Identificar archivos modificados con git diff | `vulnminer/gitdiff.py` | `test_gitdiff_handles_rename_and_delete`; PR #5 local selecciona CODEOWNERS y preserva 92 hallazgos antiguos | Local verificado; remoto en progreso |
 | R18 | 4.3/p6 | Ejecutar modelo por CLI con contexto | `vulnminer/cli.py`, `scanner.py` | Escaneo SecureShop | Local |
 | R19 | 4.3/p6 | Reutilizar transformaciones SEMMA | `features.py`, artefacto | Escaneo local | Local |
