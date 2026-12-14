@@ -1,0 +1,145 @@
+name: VulnMiner Security
+on:
+  workflow_call:
+    inputs:
+      tool_repository:
+        type: string
+        required: true
+      tool_ref:
+        type: string
+        required: true
+      profile:
+        type: string
+        default: generic
+    secrets:
+      TELEGRAM_BOT_TOKEN:
+        required: false
+      TELEGRAM_CHAT_ID:
+        required: false
+permissions:
+  contents: read
+jobs:
+  branches:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.tool_repository }}
+          ref: ${{ inputs.tool_ref }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - name: Validate branch transition
+        env:
+          GITHUB_HEAD_REF: ${{ github.head_ref }}
+          GITHUB_BASE_REF: ${{ github.base_ref }}
+          VM_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: python -m vulnminer.ci branch
+  analyze:
+    runs-on: ubuntu-latest
+    outputs:
+      result: ${{ steps.scan.outputs.result }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.tool_repository }}
+          ref: ${{ inputs.tool_ref }}
+          path: .vulnminer-tool
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ./.vulnminer-tool
+      - name: Scan
+        id: scan
+        env:
+          VM_PROFILE: ${{ inputs.profile }}
+          VM_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          VM_HEAD_SHA: ${{ github.sha }}
+        run: |
+          set +e
+          vulnminer scan . --base "$VM_BASE_SHA" --head "$VM_HEAD_SHA" --output vulnminer-report --format all
+          result=$?
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vulnminer-report
+          path: vulnminer-report/
+          if-no-files-found: error
+  notify:
+    if: always() && needs.analyze.outputs.result != '0'
+    needs: analyze
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: vulnminer-report
+          path: vulnminer-report
+      - name: Notify Telegram without checking out PR code
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          VM_REPOSITORY: ${{ github.repository }}
+          VM_ACTOR: ${{ github.actor }}
+          VM_SHA: ${{ github.sha }}
+          VM_PR: ${{ github.event.pull_request.number }}
+          VM_SOURCE: ${{ github.head_ref }}
+          VM_TARGET: ${{ github.base_ref }}
+          VM_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, urllib.request
+          token = os.getenv('TELEGRAM_BOT_TOKEN')
+          chat = os.getenv('TELEGRAM_CHAT_ID')
+          if not token or not chat:
+              raise SystemExit('Telegram secrets unavailable')
+          path = pathlib.Path('vulnminer-report/analisis.json')
+          report = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+          findings = report.get('hallazgos', [])
+          categories = sorted({c for f in findings for c in f.get('owasp_top10_2025', []) + f.get('owasp_api_2023', [])})
+          services = sorted({f.get('servicio', '') for f in findings})
+          severity = sorted({f.get('severidad', '') for f in findings})
+          def safe(value):
+              return str(value or '?').replace('\n', ' ').replace('\r', ' ')[:180]
+          message = '\n'.join([
+              'VulnMiner: ' + safe(report.get('resultado', 'ERROR')),
+              'Repositorio: ' + safe(os.getenv('VM_REPOSITORY')),
+              'Usuario: ' + safe(os.getenv('VM_ACTOR')),
+              'Commit: ' + safe(os.getenv('VM_SHA')),
+              'PR: ' + safe(os.getenv('VM_PR')),
+              'Ramas: ' + safe(os.getenv('VM_SOURCE')) + ' → ' + safe(os.getenv('VM_TARGET')),
+              'Servicios: ' + safe(', '.join(services)),
+              'Hallazgos: ' + str(len(findings)),
+              'Categorías: ' + safe(', '.join(categories)),
+              'Severidades: ' + safe(', '.join(severity)),
+              'Ejecución: ' + safe(os.getenv('VM_RUN_URL'))])[:3900]
+          body = json.dumps({'chat_id': chat, 'text': message}).encode()
+          req = urllib.request.Request('https://api.telegram.org/bot' + token + '/sendMessage', data=body, headers={'Content-Type': 'application/json'})
+          try:
+              with urllib.request.urlopen(req, timeout=8) as response:
+                  if not json.load(response).get('ok'):
+                      raise ValueError('Telegram rejected notification')
+          except Exception:
+              raise SystemExit('Telegram notification failed')
+          PY
+  security-gate:
+    if: always()
+    needs: [branches, analyze]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require completed analysis
+        env:
+          RESULT: ${{ needs.analyze.result }}
+          CODE: ${{ needs.analyze.outputs.result }}
+          BRANCHES: ${{ needs.branches.result }}
+        run: test "$RESULT" = success && test "$CODE" = 0 && test "$BRANCHES" = success

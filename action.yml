@@ -1,0 +1,19 @@
+name: VulnMiner Scan
+description: Analiza el repositorio llamador con el modelo incluido y genera reporte JSON
+inputs:
+  path:
+    description: Ruta a analizar
+    default: .
+  output:
+    description: Carpeta de reportes
+    default: vulnminer-report
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: python -m pip install "${{ github.action_path }}"
+    - shell: bash
+      env:
+        VM_PATH: ${{ inputs.path }}
+        VM_OUTPUT: ${{ inputs.output }}
+      run: vulnminer scan "$VM_PATH" --output "$VM_OUTPUT" --format all

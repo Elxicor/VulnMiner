@@ -1,0 +1,20 @@
+# Entorno local y cachés
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+build/
+dist/
+*.egg-info/
+reportes/
+tmp/
+docs/especificacion_extraida.txt
+
+# Artefactos generados al ejecutar SEMMA
+data/processed/
+docs/figures/
+docs/metrics.json
+docs/comparacion_modelos.csv
+docs/metricas_por_categoria.csv

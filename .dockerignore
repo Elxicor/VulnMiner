@@ -1,0 +1,13 @@
+.git
+.env
+.venv
+dist
+build
+reportes
+docs
+notebooks
+data
+demo_project
+tests
+__pycache__
+*.pyc

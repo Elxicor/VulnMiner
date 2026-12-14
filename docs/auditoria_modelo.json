@@ -1,0 +1,49 @@
+{
+  "n": 3296,
+  "classes": {
+    "0": 1704,
+    "1": 1592
+  },
+  "sources": {
+    "synthetic-controlled": 1940,
+    "owasp-benchmark-1.2": 1094,
+    "synthetic-benign": 262
+  },
+  "languages": {
+    "java": 1466,
+    "python": 619,
+    "javascript": 563,
+    "typescript": 237,
+    "dockerfile": 95,
+    "openapi": 66,
+    "yaml": 62,
+    "compose": 59,
+    "properties": 37,
+    "requirements": 37,
+    "packagejson": 36,
+    "pomxml": 19
+  },
+  "exact_code_duplicates": 0,
+  "train_test_template_overlap": 348,
+  "test_by_source": {
+    "owasp-benchmark-1.2": {
+      "n": 177,
+      "precision": 1.0,
+      "recall": 0.989010989010989,
+      "f1": 0.994475138121547
+    },
+    "synthetic-benign": {
+      "n": 42,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "synthetic-controlled": {
+      "n": 316,
+      "precision": 1.0,
+      "recall": 0.9760479041916168,
+      "f1": 0.9878787878787879
+    }
+  },
+  "caveat": "El test original comparte familias de plantillas con entrenamiento; estas métricas no prueban generalización a código real."
+}

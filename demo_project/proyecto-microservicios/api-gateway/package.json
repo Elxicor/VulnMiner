@@ -1,0 +1,11 @@
+{
+  "name": "api-gateway",
+  "version": "1.0.0",
+  "dependencies": {
+    "express": "4.16.0",
+    "lodash": "4.17.4",
+    "cors": "2.8.5",
+    "jsonwebtoken": "8.0.0",
+    "http-proxy-middleware": "2.0.6"
+  }
+}

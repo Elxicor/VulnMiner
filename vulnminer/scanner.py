@@ -1,0 +1,211 @@
+"""Análisis de un proyecto: descubrimiento → segmentación → características → modelo → hallazgos (RF04-RF08)."""
+import re, datetime, json, hashlib
+from pathlib import Path
+import numpy as np
+from .discovery import discover_services, IGNORE_DIRS
+from .model import load_bundle
+from .taxonomy import TYPES, LABELS, CATEGORIES, OWASP_2025, OWASP_API_2023, SEVERITY_JUSTIFICATION
+
+MAX_BYTES = 300_000
+TEST_RX = re.compile(r"(^|/)(tests?|__tests__|spec|e2e)(/|$)|\.(test|spec)\.|(^|/)test_[^/]*\.py$|Test\.java$")
+
+def classify(path: Path):
+    """Devuelve (lenguaje, tipo de archivo) o None si el archivo no se analiza."""
+    n, ext = path.name, path.suffix.lower()
+    low = n.lower()
+    if low.endswith((".min.js", ".d.ts")):
+        return None
+    if re.fullmatch(r"(?i)dockerfile(\..+)?|.+\.dockerfile", n):
+        return "dockerfile", "config"
+    if re.fullmatch(r"(?i)(docker-)?compose(\.[\w-]+)?\.ya?ml", n):
+        return "compose", "config"
+    if re.fullmatch(r"(?i)application(-[\w]+)?\.ya?ml|bootstrap\.ya?ml", n):
+        return "yaml", "config"
+    if re.fullmatch(r"(?i)application(-[\w]+)?\.properties", n):
+        return "properties", "config"
+    if low in ("package.json",):
+        return "packagejson", "config"
+    if low == "pom.xml":
+        return "pomxml", "config"
+    if re.fullmatch(r"(?i)requirements[\w.-]*\.txt", n):
+        return "requirements", "config"
+    if ext in (".yml", ".yaml", ".json") and re.search(r"openapi|swagger", low):
+        return "openapi", "config"
+    return {".py": ("python", "code"), ".js": ("javascript", "code"), ".mjs": ("javascript", "code"), ".cjs": ("javascript", "code"),
+            ".ts": ("typescript", "code"), ".java": ("java", "code")}.get(ext)
+
+_ANN = re.compile(r"^\s{0,4}@\w[\w.]*(\(.*\))?\s*$")
+SIG = {
+ "python": re.compile(r"^\s{0,4}(@\w|def |async def |class )"),
+ "javascript": re.compile(r"^\s{0,4}((async\s+)?function\b|(export\s+)?(const|let|var)\s+\w+\s*=\s*(async\s*)?(\(|function)|(app|router|server|api)\.(get|post|put|delete|patch|use|all)\(|module\.exports|exports\.|class\s)"),
+ "typescript": re.compile(r"^\s{0,4}(@\w|export\s|(async\s+)?function\b|(public|private|protected|async)\s+\w+\s*\(|class\s|(app|router)\.(get|post|put|delete|patch|use)\()"),
+ "java": re.compile(r"^\s{0,4}(@\w|(public|private|protected)\s+[^;=]*\(|(public|private|protected)?\s*(static\s+)?(final\s+)?class\s)"),
+}
+
+def segment(text, language, kind):
+    """Divide un archivo en unidades de análisis (funciones/métodos en código, archivo completo o ventanas en configuración)."""
+    lines = text.splitlines()
+    if not lines:
+        return []
+    if kind == "config":
+        if len(lines) <= 60:
+            return [(1, len(lines), "\n".join(lines))]
+        return [(i + 1, min(i + 30, len(lines)), "\n".join(lines[i:i + 30])) for i in range(0, len(lines), 15)]
+    sig = SIG[language]
+    starts = [0]
+    for i, ln in enumerate(lines):
+        if i == 0 or not sig.match(ln):
+            continue
+        prev = lines[i - 1]
+        if (_ANN.match(prev) or prev.strip().startswith("@")) and not prev.strip().endswith("{"):
+            continue
+        starts.append(i)
+    starts = sorted(set(starts)) + [len(lines)]
+    spans = [(starts[k], starts[k + 1]) for k in range(len(starts) - 1)]
+    merged = []
+    for a, b in spans:                       # unir unidades diminutas con la siguiente
+        if merged and (merged[-1][1] - merged[-1][0]) < 4:
+            merged[-1] = (merged[-1][0], b)
+        else:
+            merged.append((a, b))
+    units = []
+    for a, b in merged:
+        if b - a > 45:
+            for s in range(a, b, 15):
+                e = min(s + 30, b)
+                units.append((s + 1, e, "\n".join(lines[s:e])))
+                if e == b:
+                    break
+        else:
+            units.append((a + 1, b, "\n".join(lines[a:b])))
+    return [u for u in units if sum(1 for l in u[2].splitlines() if l.strip()) >= 2]
+
+def collect_files(service_path, root, include_tests=False, skip_dirs=()):
+    for p in sorted(Path(service_path).rglob("*")):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(root).as_posix()
+        parts = set(p.relative_to(service_path).parts[:-1])
+        if parts & IGNORE_DIRS or any(Path(d) in p.parents for d in skip_dirs):
+            continue
+        if not include_tests and TEST_RX.search(rel):
+            continue
+        c = classify(p)
+        if not c or p.stat().st_size > MAX_BYTES:
+            continue
+        yield p, rel, c[0], c[1]
+
+class Scanner:
+    def __init__(self, model_path=None, threshold=None, standards=("owasp2025", "api2023")):
+        self.b = load_bundle(model_path)
+        self.vec, self.clf, self.type_clf = self.b["vectorizer"], self.b["clf"], self.b["type_clf"]
+        self.thr = threshold if threshold is not None else self.b["threshold"]
+        self.standards = set(standards)
+        self.type_names = list(self.type_clf.classes_)
+
+    def _proba(self, texts):
+        X = self.vec.transform(texts)
+        return np.asarray(self.clf.predict_proba(X)), self.type_clf.predict_proba(X)
+
+    def _locate(self, text, p0):
+        """Localización basada en el modelo: la línea cuya ausencia más reduce P(vulnerable)."""
+        lines = text.split("\n")
+        idx = [i for i, l in enumerate(lines) if l.strip() and not l.strip().startswith(("#", "//", "*", "/*"))]
+        if len(idx) <= 1:
+            return idx[0] if idx else 0
+        variants = ["\n".join(l for j, l in enumerate(lines) if j != i) for i in idx]
+        base = self._score([text])[0]
+        drops = base - self._score(variants)
+        return idx[int(np.argmax(drops))]
+
+    def _score(self, texts):
+        """Puntuación continua de 'vulnerable' (margen SVM o logit) para localizar la línea con mayor aporte."""
+        X = self.vec.transform(texts)
+        if hasattr(self.clf, "decision"):
+            return self.clf.decision(X)[:, 0]
+        p = np.clip(np.asarray(self.clf.predict_proba(X))[:, 0], 1e-6, 1 - 1e-6)
+        return np.log(p / (1 - p))
+
+    def _finding(self, svc, rel, lang, start, end, text, p, pt):
+        thr = self.thr
+        labels = [l for j, l in enumerate(LABELS) if p[j + 1] >= thr and l in self.b["evaluated"]]
+        # tipo de vulnerabilidad más probable cuyo mapeo OWASP sea compatible con las etiquetas predichas
+        cand = [(pt[i], t) for i, t in enumerate(self.type_names) if t != "safe"]
+        cand.sort(reverse=True)
+        tipo = None
+        for pr, t in cand:
+            tl = set(TYPES[t]["a25"] + TYPES[t]["api"])
+            if pr >= 0.15 and (not labels or tl & set(labels)):
+                tipo = t; break
+        origen = "modelo"
+        if not labels and tipo and pt[self.type_names.index(tipo)] >= 0.5:     # respaldo: relación CWE→OWASP documentada
+            labels = [l for l in TYPES[tipo]["a25"] + TYPES[tipo]["api"] if l in self.b["evaluated"]]
+            origen = "mapeo CWE→OWASP (el modelo multietiqueta no superó el umbral)"
+        off = self._locate(text, p[0])
+        lines = text.split("\n")
+        # La línea puede contener claves, tokens o datos personales; el reporte
+        # conserva solo una indicación de ubicación, nunca código fuente.
+        ev = "Línea señalada por el modelo; contenido omitido por privacidad"
+        a25 = [l for l in labels if l in OWASP_2025] if "owasp2025" in self.standards else []
+        api = [l for l in labels if l in OWASP_API_2023] if "api2023" in self.standards else []
+        if tipo:
+            T = TYPES[tipo]
+            desc, cwe, sev, rec = T["name"], T["cwe"], T["severity"], T["recommendation"]
+        else:
+            names = "; ".join(CATEGORIES[l].split(" (")[0] for l in labels)
+            desc = f"Patrón asociado con: {names}" if labels else "Patrón sospechoso sin evidencia suficiente para asignar categoría"
+            cwe, sev, rec = "", "Media", "Revisar manualmente el fragmento y contrastarlo con la categoría OWASP indicada."
+        status = "Requiere verificación" if (a25 or api) else "Pendiente de revisión"
+        return dict(servicio=svc, archivo=rel, lenguaje=lang, linea=start + off, rango=[start, end], descripcion=desc,
+                    evidencia=ev, owasp_top10_2025=a25, owasp_api_2023=api, cwe=cwe,
+                    confianza=round(float(p[0]), 3), severidad=sev,
+                    origen_categoria=origen, severidad_justificacion=SEVERITY_JUSTIFICATION[sev] + " Estimada por tipo de debilidad; no deriva de la confianza del modelo.",
+                    recomendacion=rec, tipo_hallazgo="potencial", estado=status)
+
+    def scan(self, root, include_tests=False, progress=None):
+        root = Path(root).resolve()
+        services = discover_services(root)
+        svc_paths = [Path(s["path"]) for s in services]
+        findings, n_files, per_service = [], 0, {}
+        targets = [(s["name"], Path(s["path"]), []) for s in services]
+        targets.append(("(raíz/infraestructura)", root, svc_paths))          # archivos de raíz fuera de los servicios
+        for name, path, skip in targets:
+            units = []
+            files = 0
+            iterator = collect_files(path, root, include_tests, skip) if name != "(raíz/infraestructura)" else \
+                ((p, p.relative_to(root).as_posix(), *classify(p)) for p in sorted(root.iterdir())
+                 if p.is_file() and classify(p) and p.stat().st_size <= MAX_BYTES)
+            for p, rel, lang, kind in iterator:
+                files += 1
+                text = p.read_text(encoding="utf-8", errors="ignore")
+                for a, b, t in segment(text, lang, kind):
+                    units.append((rel, lang, a, b, t))
+            if files == 0:
+                continue
+            n_files += files
+            per_service[name] = dict(archivos=files, unidades=len(units), hallazgos=0)
+            if not units:
+                continue
+            P, PT = self._proba([u[4] for u in units])
+            for k, u in enumerate(units):
+                if P[k, 0] >= self.thr:
+                    f = self._finding(name, u[0], u[1], u[2], u[3], u[4], P[k], PT[k])
+                    findings.append(f); per_service[name]["hallazgos"] += 1
+            if progress:
+                progress(name, files)
+        findings.sort(key=lambda f: -f["confianza"])
+        for f in findings:
+            key = f"{f['archivo']}:{f['linea']}:{f['cwe']}:{f['descripcion']}"
+            f["id"] = "VM-" + hashlib.sha256(key.encode()).hexdigest()[:12]
+        by_cat = {}
+        for f in findings:
+            for c in f["owasp_top10_2025"] + f["owasp_api_2023"]:
+                by_cat[c] = by_cat.get(c, 0) + 1
+        return dict(proyecto=root.name, ruta=str(root), fecha=datetime.datetime.now().isoformat(timespec="seconds"),
+                    estandares=sorted(self.standards), umbral=self.thr, modelo=self.b["model_name"],
+                    entrenado=self.b["trained_at"],
+                    microservicios=[dict(**s, **per_service.get(s["name"], dict(archivos=0, unidades=0, hallazgos=0))) for s in services],
+                    archivos_analizados=n_files, hallazgos=findings, por_categoria=by_cat,
+                    cobertura=dict(evaluadas=self.b["evaluated"], no_evaluadas=self.b["not_evaluated"]),
+                    metricas_modelo=self.b["summary_test"],
+                    aviso="Los hallazgos son potenciales: requieren verificación manual o dinámica; la confianza del modelo no equivale a severidad.")

@@ -1,0 +1,9 @@
+{
+  "vulnerabilidades_sembradas": 26,
+  "detectadas": 24,
+  "recall_deteccion": 0.923,
+  "recall_categoria": 0.846,
+  "hallazgos_totales": 26,
+  "hallazgos_sin_vulnerabilidad_sembrada": 5,
+  "precision_hallazgos": 0.808
+}

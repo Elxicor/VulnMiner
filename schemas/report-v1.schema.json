@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vulnminer:report:v1",
+  "title": "VulnMiner report v1",
+  "type": "object",
+  "required": ["schema_version", "proyecto", "fecha", "resultado", "codigo_salida", "hallazgos", "archivos_analizados", "errores"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "proyecto": {"type": "string"},
+    "fecha": {"type": "string", "format": "date-time"},
+    "resultado": {"enum": ["PASS", "BLOCKED", "ERROR"]},
+    "codigo_salida": {"enum": [0, 1, 2]},
+    "archivos_analizados": {"type": "integer", "minimum": 0},
+    "errores": {"type": "array", "items": {"type": "string"}},
+    "hallazgos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "servicio", "archivo", "linea", "descripcion", "severidad", "confianza", "bloqueante"],
+        "properties": {
+          "id": {"type": "string"},
+          "servicio": {"type": "string"},
+          "archivo": {"type": "string"},
+          "linea": {"type": "integer", "minimum": 1},
+          "descripcion": {"type": "string"},
+          "severidad": {"enum": ["Crítica", "Alta", "Media", "Baja"]},
+          "confianza": {"type": "number", "minimum": 0, "maximum": 1},
+          "bloqueante": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

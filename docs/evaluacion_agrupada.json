@@ -1,0 +1,28 @@
+{
+  "method": "GroupShuffleSplit by template_id, random_state 42/43; binary vulnerability only",
+  "sizes": {
+    "train": 2141,
+    "validation": 550,
+    "test": 605
+  },
+  "template_overlap": 0,
+  "results": [
+    {
+      "candidate": "LogisticRegression",
+      "threshold_selected_on_validation": 0.4358036607503891,
+      "test_precision": 0.6616314199395771,
+      "test_recall": 0.773851590106007,
+      "test_f1": 0.7133550488599348,
+      "seconds": 1.63
+    },
+    {
+      "candidate": "LinearSVC",
+      "threshold_selected_on_validation": -0.37748037054215733,
+      "test_precision": 0.659400544959128,
+      "test_recall": 0.8551236749116607,
+      "test_f1": 0.7446153846153846,
+      "seconds": 3.8
+    }
+  ],
+  "deployment": "Exploratory only; original multi-label model retained"
+}
