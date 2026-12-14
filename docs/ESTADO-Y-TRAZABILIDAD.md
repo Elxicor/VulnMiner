@@ -1,6 +1,6 @@
 # Estado verificable y trazabilidad (14-12-2026)
 
-La especificación académica es `proyecto_integrador_segundo_parciall (1).pdf` (17 páginas). **Este documento no certifica cumplimiento total.** Los resultados de GitHub, reglas de protección y Telegram requieren ejecuciones reales. El proyecto VulnMiner original es una carpeta sin `.git`; SecureShop sí tiene `origin` en `Elxicor/Repositorio_Test_Proyecto`. La API de GitHub mostró únicamente `main` y `protected: false` el 14-12-2026.
+La especificación académica es `proyecto_integrador_segundo_parciall (1).pdf` (17 páginas). **Este documento no certifica cumplimiento total.** VulnMiner se publicó en [Elxicor/VulnMiner](https://github.com/Elxicor/VulnMiner) y pasó tres ejecuciones de `VulnMiner Self Test` el 14-12-2026, incluida [la ejecución del commit `f665fdd`](https://github.com/Elxicor/VulnMiner/actions/runs/49347072612). La acción compuesta se probó en GitHub contra el segundo consumidor incluido, pero el workflow `workflow_call` y la protección de ramas del consumidor no están verificados. SecureShop tiene `origin` en `Elxicor/Repositorio_Test_Proyecto`; sus ramas `dev` y `test` ya fueron creadas, pero la protección está pendiente.
 
 ## Línea base
 
@@ -12,7 +12,7 @@ La especificación académica es `proyecto_integrador_segundo_parciall (1).pdf` 
 | Riesgo | Dependencia de ejemplos sintéticos. Se fijó `scikit-learn==1.9.1` para coincidir con el artefacto. Una evaluación exploratoria separada por plantilla obtuvo F1 binario 0.7134 (regresión logística) y 0.7446 (SVM lineal), muy por debajo de la métrica declarada original; no son comparaciones directas porque el modelo original es multietiqueta y usó otra partición. Ver `docs/evaluacion_agrupada.json`. Sigue sin existir prueba de generalización en repositorios reales. |
 | CLI original | `scan` devolvía 0 incluso con hallazgos. Corregido localmente. |
 | SecureShop | Gateway Traefik, usuarios NestJS, productos Python, órdenes Java. Escaneo local: 97 hallazgos potenciales y salida 1. Requieren revisión manual. |
-| Pruebas | `pytest`: 10 aprobadas. Última medición de cobertura antes de las pruebas adicionales: total 29 % incluyendo código heredado y entrenamiento; CLI nueva 70 %, política 81 %. Está por debajo del objetivo >80 % de componentes críticos. |
+| Pruebas | `pytest`: 11 aprobadas localmente y en GitHub Actions. Última medición de cobertura antes de las pruebas adicionales: total 29 % incluyendo código heredado y entrenamiento; CLI nueva 70 %, política 81 %. Está por debajo del objetivo >80 % de componentes críticos. |
 
 ## Matriz de requisitos del PDF
 
@@ -21,9 +21,9 @@ Estado: **Local** = implementado y comprobado localmente; **Parcial** = código 
 | ID | Sección/página | Requisito | Componente / archivo | Prueba o evidencia | Estado |
 |---|---|---|---|---|---|
 | R01 | 4.1/p3 | Proyecto de microservicios | SecureShop | `compose.yaml`, cuatro componentes | Parcial: no se ejecutó toda la aplicación |
-| R02 | 4.1/p3 | GitHub como repositorio | SecureShop | `git remote -v` | Parcial: sin publicación de VulnMiner |
+| R02 | 4.1/p3 | GitHub como repositorio | VulnMiner y SecureShop | Repositorio público VulnMiner y remotos Git | Local y GitHub |
 | R03 | 4.1/p3 | Modelo SEMMA integrado | `vulnminer/scanner.py`, notebooks | Escaneos locales | Local |
-| R04 | 4.1/p3 | GitHub Actions | `.github/workflows/security.yml` | Sin ejecución remota | Parcial |
+| R04 | 4.1/p3 | GitHub Actions | `.github/workflows/selftest.yml`, `security.yml` | `Self Test` pasó en GitHub; workflow de consumidor pendiente | Parcial |
 | R05 | 4.1/p3 | Telegram Bot API | `vulnminer/telegram.py` | Sin secretos ni envío real | Parcial |
 | R06 | 4.1/p3 | Comunicación de componentes | `vulnminer/cli.py` | Escaneo local | Parcial |
 | R07 | 4.1/p3 | Trazabilidad de cambios y decisiones | `vulnminer/gitdiff.py`, reporte JSON | Sin PR real | Parcial |

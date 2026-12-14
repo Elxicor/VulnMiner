@@ -2,7 +2,7 @@
 
 ## Resumen y alcance
 
-VulnMiner pasó de una entrega SEMMA con CLI de escaneo a un paquete local con política de bloqueo, integridad del modelo, análisis diferencial básico, reportes JSON/HTML/SARIF, Docker, acción y workflow reutilizables preliminares. **No cumple todavía íntegramente la especificación académica.** No se realizaron PRs, rulesets ni envíos reales de Telegram. La entrega académica depende de completar y verificar esos controles en GitHub.
+VulnMiner pasó de una entrega SEMMA con CLI de escaneo a un paquete con política de bloqueo, integridad del modelo, análisis diferencial básico, reportes JSON/HTML/SARIF, Docker, acción y workflow reutilizables preliminares. Se publicó en [GitHub](https://github.com/Elxicor/VulnMiner), bajo GPL-2.0, y la acción compuesta y las pruebas pasaron en [GitHub Actions](https://github.com/Elxicor/VulnMiner/actions/runs/49347072612). **No cumple todavía íntegramente la especificación académica.** No se realizaron PRs de escenarios, rulesets ni envíos reales de Telegram. La entrega académica depende de completar y verificar esos controles.
 
 ## Estado original y cambios
 
@@ -30,7 +30,7 @@ El artefacto original declara F1 macro 0.9586 y F1 micro 0.9829. La auditoría d
 
 ## Pruebas y escenarios
 
-Se ejecutaron pruebas de ramas, reportes de error, integridad, configuración inválida, códigos 0/2, Git diff y fallo de Telegram simulado. En la última ejecución hubo 10 pruebas aprobadas; el reporte JSON de SecureShop pasó el esquema JSON. El escaneo de SecureShop produjo 97 hallazgos potenciales, código 1; el segundo consumidor local produjo 0 hallazgos, código 0. Docker ejecutó el escaneo de SecureShop y devolvió 1. El wheel se construyó y pudo importarse desde un directorio externo. La cobertura total medida antes de las últimas pruebas fue 29 %, por debajo del objetivo.
+Se ejecutaron pruebas de ramas, reportes de error, integridad, configuración inválida, códigos 0/2, Git diff y fallo de Telegram simulado. En la última ejecución hubo 11 pruebas aprobadas localmente y en GitHub Actions; el reporte JSON de SecureShop pasó el esquema JSON. El escaneo de SecureShop produjo 97 hallazgos potenciales, código 1; el segundo consumidor local produjo 0 hallazgos, código 0. Docker ejecutó el escaneo de SecureShop y devolvió 1. El wheel se construyó y pudo importarse desde un directorio externo. La cobertura total medida antes de las últimas pruebas fue 29 %, por debajo del objetivo.
 
 Los escenarios E01–E12 permanecen **pendientes de evidencia real**. Ver `docs/ESCENARIOS.md`. No se realizaron pushes directos de prueba ni se enviaron mensajes de Telegram.
 
@@ -40,7 +40,7 @@ La taxonomía representa las diez categorías de Top 10:2025 y las diez de API S
 
 ## Repositorios y acciones externas necesarias
 
-SecureShop local conserva `origin` hacia `Elxicor/Repositorio_Test_Proyecto`; su `main` remoto aparece sin protección y no se observaron ramas `dev` o `test`. VulnMiner no tenía repositorio Git al inicio. Para completar la tarea se requiere publicar VulnMiner en un repositorio autorizado, conectar SecureShop al workflow versionado, crear y proteger ramas, configurar checks y revisiones requeridos, habilitar notificación en un contexto confiable y ejecutar E01–E12 con URLs y SHAs reales. El `gh` CLI no estaba disponible. No se alteró el repositorio SecureShop local ni su remoto.
+SecureShop conserva `origin` hacia `Elxicor/Repositorio_Test_Proyecto`; se crearon las ramas `dev` y `test` a partir de `main`, todavía sin protección. VulnMiner no tenía repositorio Git al inicio y ahora está publicado. Para completar la tarea se requiere conectar SecureShop al workflow versionado, proteger ramas, configurar checks y revisiones requeridos, habilitar notificación con secretos y ejecutar E01–E12 con URLs y SHAs reales. El `gh` CLI no estaba disponible. No se modificó el código de SecureShop ni su visibilidad.
 
 ## Comandos de reproducción
 
