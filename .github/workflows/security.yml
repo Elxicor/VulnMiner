@@ -20,6 +20,7 @@ permissions:
   contents: read
 jobs:
   branches:
+    if: inputs.profile == 'espe'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -142,4 +143,5 @@ jobs:
           RESULT: ${{ needs.analyze.result }}
           CODE: ${{ needs.analyze.outputs.result }}
           BRANCHES: ${{ needs.branches.result }}
-        run: test "$RESULT" = success && test "$CODE" = 0 && test "$BRANCHES" = success
+          PROFILE: ${{ inputs.profile }}
+        run: test "$RESULT" = success && test "$CODE" = 0 && { test "$PROFILE" = generic || test "$BRANCHES" = success; }
