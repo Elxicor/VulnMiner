@@ -29,6 +29,8 @@ def load_config(root):
     return config
 
 def decide(report, config):
+    if report.get("errores_lectura"):
+        return "ERROR", 2
     if "diff" in report:
         if "archivos_modificados_compatibles" not in report or "archivos_modificados_evaluados" not in report:
             return "ERROR", 2

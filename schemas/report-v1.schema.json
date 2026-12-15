@@ -11,6 +11,18 @@
     "resultado": {"enum": ["PASS", "BLOCKED", "ERROR"]},
     "codigo_salida": {"enum": [0, 1, 2]},
     "archivos_analizados": {"type": "integer", "minimum": 0},
+    "errores_lectura": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "archivos_omitidos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["archivo", "motivo"],
+        "properties": {
+          "archivo": {"type": "string"},
+          "motivo": {"enum": ["tamano_excedido", "formato_no_soportado", "pruebas_excluidas", "directorio_excluido", "enlace_simbolico", "sin_unidades_evaluables", "codificacion_invalida", "error_lectura"]}
+        }
+      }
+    },
     "errores": {"type": "array", "items": {"type": "string"}},
     "hallazgos": {
       "type": "array",

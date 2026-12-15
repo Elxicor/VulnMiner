@@ -118,6 +118,8 @@ def main(argv=None):
         report["modelo_sha256"] = hashlib.sha256(MODEL_PATH.read_bytes()).hexdigest()
         from .scanner import Scanner
         report.update(Scanner(threshold=a.threshold).scan(root, include_tests=a.include_tests))
+        if report.get("errores_lectura"):
+            report["errores"].append("No se pudieron leer íntegramente estos archivos: " + ", ".join(report["errores_lectura"]))
         report["fecha"] = datetime.now(timezone.utc).isoformat()
         if a.mode == "diff":
             from .gitdiff import changed_files

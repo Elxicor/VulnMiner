@@ -44,6 +44,10 @@ def write_html(res, path):
     opts = "".join(f"<option>{e(s['name'])}</option>" for s in res["microservicios"])
     cov = ", ".join(res["cobertura"]["evaluadas"]); nev = ", ".join(res["cobertura"]["no_evaluadas"]) or "—"
     m = res["metricas_modelo"]
+    omission_rows = "".join(
+        f"<tr><td>{e(item['archivo'])}</td><td>{e(item['motivo'])}</td></tr>"
+        for item in res.get("archivos_omitidos", [])
+    )
     doc = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><title>VulnMiner · {e(res['proyecto'])}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>
 body{{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f4f5f7;color:#1f2937}}
@@ -63,6 +67,8 @@ th{{background:#f3f4f6}} .kpis{{display:flex;gap:16px;flex-wrap:wrap}} .kpi{{bac
 <h2>Por microservicio</h2><table><tr><th>Servicio</th><th>Tecnologías</th><th>Archivos</th><th>Hallazgos</th></tr>{svc_rows}</table>
 <h2>Por categoría OWASP</h2><table><tr><th>Código</th><th>Categoría</th><th>Hallazgos</th></tr>{cat_rows or '<tr><td colspan=3>Sin hallazgos</td></tr>'}</table>
 <h2>Hallazgos</h2><p>Filtrar por servicio: <select id="f" onchange="flt()"><option value="">(todos)</option>{opts}</select></p><div id="list">{cards or '<p>Sin hallazgos.</p>'}</div>
+<h2>Archivos omitidos</h2><p>Omisiones registradas en las rutas recorridas por el escáner; no constituye un inventario completo del repositorio.</p>
+<table><tr><th>Archivo</th><th>Motivo</th></tr>{omission_rows or '<tr><td colspan=2>Sin omisiones registradas.</td></tr>'}</table>
 <h2>Cobertura y limitaciones</h2><p><b>Categorías evaluadas por el modelo:</b> {e(cov)}</p><p><b>No evaluadas (sin datos/mecanismos suficientes):</b> {e(nev)}</p>
 <p>Modelo: {e(res['modelo'])} · entrenado {e(res['entrenado'])} · F1 macro (test): {m['f1_macro']:.3f} · F1 micro: {m['f1_micro']:.3f}.
 Las métricas se obtuvieron sobre un conjunto de prueba separado por proyecto; el desempeño en código real puede ser menor.</p></main>

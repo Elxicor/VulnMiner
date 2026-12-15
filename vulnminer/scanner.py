@@ -80,18 +80,36 @@ def segment(text, language, kind):
             units.append((a + 1, b, "\n".join(lines[a:b])))
     return [u for u in units if sum(1 for l in u[2].splitlines() if l.strip()) >= 2]
 
-def collect_files(service_path, root, include_tests=False, skip_dirs=()):
-    for p in sorted(Path(service_path).rglob("*")):
-        if p.is_symlink() or not p.is_file():
+def collect_files(service_path, root, include_tests=False, skip_dirs=(), omissions=None, recursive=True):
+    def omit(path, reason):
+        if omissions is not None:
+            omissions.append({"archivo": path.relative_to(root).as_posix(), "motivo": reason})
+    candidates = Path(service_path).rglob("*") if recursive else Path(service_path).iterdir()
+    for p in sorted(candidates):
+        if p.is_symlink():
+            omit(p, "enlace_simbolico")
+            continue
+        if not p.is_file():
             continue
         rel = p.relative_to(root).as_posix()
         parts = set(p.relative_to(service_path).parts[:-1])
         if parts & IGNORE_DIRS or any(Path(d) in p.parents for d in skip_dirs):
+            omit(p, "directorio_excluido")
             continue
         if not include_tests and TEST_RX.search(rel):
+            omit(p, "pruebas_excluidas")
             continue
         c = classify(p)
-        if not c or p.stat().st_size > MAX_BYTES:
+        if not c:
+            omit(p, "formato_no_soportado")
+            continue
+        try:
+            size = p.stat().st_size
+        except OSError:
+            omit(p, "error_lectura")
+            continue
+        if size > MAX_BYTES:
+            omit(p, "tamano_excedido")
             continue
         yield p, rel, c[0], c[1]
 
@@ -168,18 +186,33 @@ class Scanner:
         svc_paths = [Path(s["path"]) for s in services]
         findings, n_files, per_service = [], 0, {}
         evaluated_files = set()
+        omissions, read_errors = [], []
         targets = [(s["name"], Path(s["path"]), []) for s in services]
-        targets.append(("(raíz/infraestructura)", root, svc_paths))          # archivos de raíz fuera de los servicios
+        if root not in svc_paths:
+            targets.append(("(raíz/infraestructura)", root, svc_paths))
         for name, path, skip in targets:
             units = []
             files = 0
-            iterator = collect_files(path, root, include_tests, skip) if name != "(raíz/infraestructura)" else \
-                ((p, p.relative_to(root).as_posix(), *classify(p)) for p in sorted(root.iterdir())
-                 if p.is_file() and classify(p) and p.stat().st_size <= MAX_BYTES)
+            iterator = collect_files(path, root, include_tests, skip, omissions,
+                                     recursive=name != "(raíz/infraestructura)")
             for p, rel, lang, kind in iterator:
+                try:
+                    with p.open("rb") as source:
+                        raw = source.read(MAX_BYTES + 1)
+                    if len(raw) > MAX_BYTES:
+                        omissions.append({"archivo": rel, "motivo": "tamano_excedido"})
+                        continue
+                    text = raw.decode("utf-8-sig")
+                except (OSError, UnicodeError) as exc:
+                    reason = "codificacion_invalida" if isinstance(exc, UnicodeError) else "error_lectura"
+                    omissions.append({"archivo": rel, "motivo": reason})
+                    read_errors.append(rel)
+                    continue
                 files += 1
-                text = p.read_text(encoding="utf-8", errors="ignore")
-                for a, b, t in segment(text, lang, kind):
+                segments = segment(text, lang, kind)
+                if not segments:
+                    omissions.append({"archivo": rel, "motivo": "sin_unidades_evaluables"})
+                for a, b, t in segments:
                     units.append((rel, lang, a, b, t))
                     evaluated_files.add(rel)
             if files == 0:
@@ -219,6 +252,8 @@ class Scanner:
                     entrenado=self.b["trained_at"],
                     microservicios=[dict(**s, **per_service.get(s["name"], dict(archivos=0, unidades=0, hallazgos=0))) for s in services],
                     archivos_analizados=n_files, archivos_evaluados=sorted(evaluated_files), hallazgos=findings, por_categoria=by_cat,
+                    archivos_omitidos=sorted(omissions, key=lambda item: (item["archivo"], item["motivo"])),
+                    errores_lectura=sorted(set(read_errors) | {item["archivo"] for item in omissions if item["motivo"] == "error_lectura"}),
                     cobertura=dict(evaluadas=self.b["evaluated"], no_evaluadas=self.b["not_evaluated"]),
                     metricas_modelo=self.b["summary_test"],
                     aviso="Los hallazgos son potenciales: requieren verificación manual o dinámica; la confianza del modelo no equivale a severidad.")
