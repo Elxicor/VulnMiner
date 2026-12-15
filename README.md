@@ -68,6 +68,8 @@ El candidato se guarda en `tmp/trained_candidate.joblib`, con checksum; la compa
 
 ## Ejecutar la CLI
 
+El análisis Python combina el modelo con la comprobación `python-ast-sqli`: SQL construido por concatenación, interpolación o `.format()` y enviado a `execute`/`executemany` genera un hallazgo CWE-89 de severidad Alta. Esta comprobación usa el AST del archivo completo y no depende del umbral del modelo. El reporte identifica el detector; las consultas con valores enviados mediante parámetros separados no activan esta comprobación. La regresión del PR #33 de SecureShop está cubierta en `tests/test_sql_injection_regression.py`.
+
 Desde la raíz del proyecto:
 
 ```powershell

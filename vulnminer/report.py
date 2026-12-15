@@ -16,7 +16,7 @@ def console_summary(res, files):
               f"OWASP Top 10: {', '.join(f['owasp_top10_2025']) or 'N/A'}",
               f"OWASP API: {', '.join(f['owasp_api_2023']) or 'N/A'}",
               f"CWE: {f['cwe'] or 'no determinado'}", "Problema potencial:", f"  {f['descripcion']}",
-              f"Confianza del modelo: {f['confianza']:.2f}", f"Severidad estimada: {f['severidad']}", f"Estado: {f['estado']}"]
+              f"Confianza ({f.get('detector', 'modelo')}): {f['confianza']:.2f}", f"Severidad estimada: {f['severidad']}", f"Estado: {f['estado']}"]
     L += ["-" * 40, "REPORTES GENERADOS", "-" * 40] + list(files) + ["=" * 40]
     return "\n".join(L)
 
@@ -38,7 +38,7 @@ def write_html(res, path):
 <div class="meta">Servicio: <b>{e(f['servicio'])}</b> · Archivo: <code>{e(f['archivo'])}</code> · Línea {f['linea']} · CWE: {e(f['cwe'] or 'no determinado')}</div>
 <div>{tags}</div>
 <pre>{e(f['evidencia'])}</pre>
-<div class="meta">Confianza del modelo: <b>{f['confianza']:.2f}</b> · Estado: <b>{e(f['estado'])}</b> · Tipo: {e(f['tipo_hallazgo'])}</div>
+<div class="meta">Confianza ({e(f.get('detector', 'modelo'))}): <b>{f['confianza']:.2f}</b> · Estado: <b>{e(f['estado'])}</b> · Tipo: {e(f['tipo_hallazgo'])}</div>
 <div class="meta"><b>Severidad:</b> {e(f['severidad_justificacion'])}</div>
 <div class="rec"><b>Recomendación:</b> {e(f['recomendacion'])}</div></div>"""
     opts = "".join(f"<option>{e(s['name'])}</option>" for s in res["microservicios"])

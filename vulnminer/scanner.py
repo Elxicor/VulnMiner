@@ -5,6 +5,7 @@ import numpy as np
 from .discovery import discover_services, IGNORE_DIRS
 from .model import load_bundle
 from .paths import safe_path, walk_paths
+from .sql_checks import python_sql_findings
 from .taxonomy import TYPES, LABELS, CATEGORIES, OWASP_2025, OWASP_API_2023, SEVERITY_JUSTIFICATION
 
 MAX_BYTES = 300_000
@@ -213,6 +214,8 @@ class Scanner:
                     read_errors.append(rel)
                     continue
                 files += 1
+                if lang == "python":
+                    findings.extend(python_sql_findings(text, name, rel, self.standards))
                 segments = segment(text, lang, kind)
                 if not segments:
                     omissions.append({"archivo": rel, "motivo": "sin_unidades_evaluables"})
