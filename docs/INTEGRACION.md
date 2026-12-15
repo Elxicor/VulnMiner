@@ -30,7 +30,7 @@ Para conservar reportes, agregar otro volumen de salida en `/report` y pasar `--
 
 ## GitHub Actions
 
-Un consumidor puede invocar `action.yml` o `.github/workflows/security.yml`. El workflow requiere `tool_repository` y `tool_ref`; use el SHA completo de una versión revisada. En SecureShop, `espe-gate` es el check requerido por el [ruleset activo](https://github.com/Elxicor/Repositorio_Test_Proyecto/rules/29501496). El workflow reutilizable ejecuta análisis diferencial en PR y conserva los hallazgos preexistentes en el JSON sin atribuirlos al cambio.
+Un consumidor puede invocar `action.yml` o `.github/workflows/security.yml`. El workflow requiere `tool_repository` y `tool_ref`; use el SHA completo de una versión revisada. En SecureShop, `espe-gate` y `policy-guard` son los checks requeridos por el [ruleset activo](https://github.com/Elxicor/Repositorio_Test_Proyecto/rules/29501496). El workflow reutilizable ejecuta análisis diferencial en PR y conserva los hallazgos preexistentes en el JSON sin atribuirlos al cambio.
 
 Ejemplo para un repositorio externo:
 
@@ -48,11 +48,11 @@ jobs:
       tool_ref: bee4bcb5854a7ba87bd6e679d70c179672658307
 ```
 
-El perfil ESPE requiere checks de compilación, unitarias, integración, funcionales, API, autenticación/autorización y verificación final. SecureShop los ejecuta en `.github/workflows/espe-security.yml`; los resultados de cada PR deben verificarse antes de declararlos aprobados. Las ramas `dev`, `test` y `main` están cubiertas por el ruleset, que exige PR, revisión y `espe-gate`.
+El perfil ESPE requiere checks de compilación, unitarias, integración, funcionales, API, autenticación/autorización y verificación final. SecureShop ejecuta compilación, unitarias, integración, funcionales, API y autenticación/autorización en `.github/workflows/espe-security.yml`; la validación final diferenciada y el post-merge de dev se verificaron en el cierre; los resultados de cada PR deben verificarse antes de declararlos aprobados. Las ramas `dev`, `test` y `main` están cubiertas por el ruleset, que exige PR y checks `espe-gate` y `policy-guard`, sin aprobaciones generales ni bypass según el cierre.
 
 ## Telegram
 
-Crear bot con BotFather, obtener el chat ID desde una conversación autorizada y guardar `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` como GitHub Secrets. El workflow incluye un job de notificación separado que descarga únicamente el JSON y **no hace checkout del código del PR**. El módulo local admite `vulnminer notify reportes/analisis.json`. El usuario verificó un envío con PowerShell y el [paso remoto de GitHub Actions](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49400532845/job/152049167162) terminó correctamente; falta conservar una prueba visible de recepción en el chat. El bot usa HTTPS y timeout. Nunca registrar el token ni adjuntar código fuente.
+Crear bot con BotFather, obtener el chat ID desde una conversación autorizada y guardar `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` como GitHub Secrets. El workflow incluye un job de notificación separado que descarga únicamente el JSON y **no hace checkout del código del PR**. El módulo local admite `vulnminer notify reportes/analisis.json`. El usuario verificó un envío con PowerShell y el [paso remoto de GitHub Actions](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49400532845/job/152049167162) terminó correctamente; las capturas E02 y E08 conservadas en la documentación de evidencias acreditan la recepción en el chat. El bot usa HTTPS y timeout. Nunca registrar el token ni adjuntar código fuente.
 
 ## Cobertura real
 

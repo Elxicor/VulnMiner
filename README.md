@@ -1,6 +1,6 @@
-# VulnMiner — Código y cinco notebooks SEMMA
+# VulnMiner — Minería de datos aplicada a DevSecOps
 
-> **Estado de entrega (14-12-2026):** [v1.0.1](https://github.com/Elxicor/VulnMiner/tree/v1.0.1) empaquetado e integrado con [SecureShop](https://github.com/Elxicor/Repositorio_Test_Proyecto). E01, E06 y E07 se integraron tras checks exitosos. E12 conservó el bloqueo y el log autenticado registró el fallo de Telegram. El check obligatorio `policy-guard` [pasó para un cambio ordinario](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49412733359) y [bloqueó una modificación del workflow](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49412838955). Consulte [trazabilidad](docs/ESTADO-Y-TRAZABILIDAD.md), [escenarios](docs/ESCENARIOS.md), [Telegram](docs/evidence/TELEGRAM-CONSOLIDADO.md), [integración](docs/INTEGRACION.md) y [defensa](docs/DEFENSA-Y-DEMO.md).
+> **Estado de entrega (14-12-2026, Ecuador):** VulnMiner [v1.0.1](https://github.com/Elxicor/VulnMiner/tree/v1.0.1) está integrado en [SecureShop](https://github.com/Elxicor/Repositorio_Test_Proyecto) y en un [segundo consumidor independiente](https://github.com/Elxicor/VulnMiner-Consumer-Demo). El [PR #27](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/27) se integró en `main` y la [validación final](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49437352985) registró automáticamente el tag [stable-4348be53d152](https://github.com/Elxicor/Repositorio_Test_Proyecto/tree/stable-4348be53d152). Los checks obligatorios `espe-gate` y `policy-guard` quedaron restaurados, con reglas activas y sin bypass. Consulte [trazabilidad](docs/ESTADO-Y-TRAZABILIDAD.md), [escenarios](docs/ESCENARIOS.md), [Telegram](docs/evidence/TELEGRAM-CONSOLIDADO.md), [integración](docs/INTEGRACION.md) y [defensa](docs/DEFENSA-Y-DEMO.md).
 
 ```sh
 python -m pip install .
@@ -13,7 +13,7 @@ Las categorías de [OWASP Top 10:2025](https://top10.owasp.org/2025/0x00_2025-In
 
 **Licencia:** GPL-2.0-only. La [atribución de OWASP Benchmark](NOTICE.md) y la [Dataset Card](docs/DATASET-CARD.md) describen origen y limitaciones del conjunto distribuido.
 
-Entrega principal del proyecto. Conserva las cinco fases SEMMA en notebooks separados. El informe académico se entrega aparte. No se incluyen entornos virtuales ni librerías instaladas; `requirements.txt` enumera los paquetes necesarios.
+Entrega principal del proyecto. Conserva las cinco fases SEMMA en notebooks separados. El informe técnico y la trazabilidad se incluyen en `docs/`; las capturas de Telegram se conservan en `docs/evidence/`. No se incluyen entornos virtuales ni librerías instaladas; `requirements.txt` enumera los paquetes necesarios.
 
 ## Archivos principales
 
@@ -26,7 +26,7 @@ Entrega principal del proyecto. Conserva las cinco fases SEMMA en notebooks sepa
 - `vulnminer/model_store/vulnminer_model.joblib`: modelo ya entrenado para usar la CLI sin entrenar de nuevo.
 - `data/`: dataset etiquetado, muestra fuente, diccionario y mapeo CWE–OWASP.
 - `demo_project/`: microservicios de prueba.
-- `reportes/`: ejemplos de salida JSON y HTML.
+- `reportes/`: ejemplos de salida del análisis.
 
 ## Requisitos e instalación (Windows PowerShell)
 
@@ -36,8 +36,7 @@ Se recomienda Python 3.12. Desde la carpeta raíz:
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m pip install -e .
+python -m pip install -e ".[notebooks,test]"
 python -m ipykernel install --user --name vulnminer --display-name "VulnMiner"
 ```
 
@@ -75,8 +74,50 @@ Si PowerShell no reconoce `vulnminer`, usa:
 python -m vulnminer scan demo_project/proyecto-microservicios --format all --output reportes
 ```
 
-Para escanear otro proyecto, reemplaza `demo_project/proyecto-microservicios` por su ruta. La CLI genera `analisis.json` y `analisis.html` en la carpeta de salida. Los hallazgos requieren verificación humana.
+Para escanear otro proyecto, reemplaza `demo_project/proyecto-microservicios` por su ruta. Con `--format all`, la CLI genera `analisis.json`, `analisis.sarif` y, si hay datos de microservicios disponibles, `analisis.html` en la carpeta de salida. Los hallazgos requieren verificación humana.
+
+## Análisis completo y diferencial
+
+```powershell
+vulnminer version
+vulnminer doctor
+vulnminer scan ../SecureShop --mode full --format all --output reportes/full
+```
+
+Para el análisis diferencial se requiere un clon Git y dos commits existentes. Por ejemplo, desde VulnMiner, si el clon vecino de SecureShop se llama `SecureShop`:
+
+```powershell
+vulnminer scan ../SecureShop --mode diff --base 55ee628743de3338706b961700e63714f6946b58 --head 4348be53d152c971cd0ad3b44098b821590d7a7d --format all --output reportes/diff
+```
+
+El escaneo debe realizarse sobre el contenido del commit HEAD indicado. El modo diferencial separa los hallazgos según archivos modificados; conserva los preexistentes en `hallazgos_preexistentes` y no garantiza detección por línea ni ausencia de regresiones semánticas.
+
+## Integración reutilizable en GitHub Actions
+
+El motor se consume mediante el workflow reutilizable fijado a un SHA revisado. Ejemplo para un repositorio externo con rama `main`:
+
+```yaml
+name: VulnMiner Security
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+jobs:
+  security:
+    uses: Elxicor/VulnMiner/.github/workflows/security.yml@bee4bcb5854a7ba87bd6e679d70c179672658307
+    with:
+      tool_repository: Elxicor/VulnMiner
+      tool_ref: bee4bcb5854a7ba87bd6e679d70c179672658307
+```
+
+- [SecureShop: workflow definitivo](https://github.com/Elxicor/Repositorio_Test_Proyecto/blob/4348be53d152c971cd0ad3b44098b821590d7a7d/.github/workflows/espe-security.yml).
+- [Segundo consumidor: ejecución exitosa](https://github.com/Elxicor/VulnMiner-Consumer-Demo/actions/runs/49348293519).
+- [Configuración y notificaciones Telegram](docs/INTEGRACION.md). Los valores de `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` se configuran como secretos, nunca en el código.
 
 ## Dataset y alcance
 
 El dataset incluido tiene 3.296 registros etiquetados, de los cuales 1.704 son no vulnerables. Combina casos de OWASP Benchmark con ejemplos controlados/sintéticos identificados por su fuente. Las correspondencias CWE–OWASP son académicas, y los ejemplos sintéticos no demuestran generalización a APIs reales. El modelo es supervisado y el proyecto no utiliza LLM.
+
+## Estado de cumplimiento y límites
+
+Los doce escenarios tienen evidencia registrada; las capturas E02 y E08 acreditan recepción real. Se verificaron controles post-merge de dev/test y validación final diferenciada de main (PDF, secciones 5.4 y 5.6); el tag automático se registró en el run 49437352985. La cobertura de detección no es universal; los hallazgos preexistentes se reportan pero el modo diferencial decide por archivo modificado. Consulte [informe técnico](docs/INFORME-DE-EJECUCION.md) y [matriz de trazabilidad](docs/ESTADO-Y-TRAZABILIDAD.md). El reporte final registró PASS (código 0), 123 archivos analizados, cero hallazgos bloqueantes en el cambio integrado y 92 hallazgos potenciales preexistentes. Los doce escenarios históricos no se reejecutaron después de la última corrección; la validación final sí fue exitosa. PASS no certifica ausencia de vulnerabilidades.
