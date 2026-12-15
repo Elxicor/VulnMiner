@@ -1,5 +1,7 @@
 # VulnMiner — Minería de datos aplicada a DevSecOps
 
+> **Actualización de entrega (15-12-2026, Ecuador):** el motor publicado con las mejoras actuales es [`98b9059`](https://github.com/Elxicor/VulnMiner/commit/98b905963461c1c6971832095c878a49e5542030). La actualización de SecureShop está preparada mediante [parche](docs/actualizacion-secureshop.patch); su workflow de `dev` todavía usa el motor del cierre anterior. Consulte el [índice actualizado de enlaces oficiales y validaciones](docs/ENLACES-OFICIALES.md). Las evidencias del párrafo siguiente corresponden al cierre del 14 de diciembre.
+
 > **Estado de entrega (14-12-2026, Ecuador):** VulnMiner [v1.0.1](https://github.com/Elxicor/VulnMiner/tree/v1.0.1) está integrado en [SecureShop](https://github.com/Elxicor/Repositorio_Test_Proyecto) y en un [segundo consumidor independiente](https://github.com/Elxicor/VulnMiner-Consumer-Demo). El [PR #27](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/27) se integró en `main` y la [validación final](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49437352985) registró automáticamente el tag [stable-4348be53d152](https://github.com/Elxicor/Repositorio_Test_Proyecto/tree/stable-4348be53d152). Los checks obligatorios `espe-gate` y `policy-guard` quedaron restaurados, con reglas activas y sin bypass. Consulte [trazabilidad](docs/ESTADO-Y-TRAZABILIDAD.md), [escenarios](docs/ESCENARIOS.md), [Telegram](docs/evidence/TELEGRAM-CONSOLIDADO.md), [integración](docs/INTEGRACION.md) y [defensa](docs/DEFENSA-Y-DEMO.md).
 
 ```sh
@@ -122,10 +124,10 @@ on:
     types: [opened, synchronize, reopened]
 jobs:
   security:
-    uses: Elxicor/VulnMiner/.github/workflows/security.yml@bee4bcb5854a7ba87bd6e679d70c179672658307
+    uses: Elxicor/VulnMiner/.github/workflows/security.yml@98b905963461c1c6971832095c878a49e5542030
     with:
       tool_repository: Elxicor/VulnMiner
-      tool_ref: bee4bcb5854a7ba87bd6e679d70c179672658307
+      tool_ref: 98b905963461c1c6971832095c878a49e5542030
 ```
 
 - [SecureShop: workflow definitivo](https://github.com/Elxicor/Repositorio_Test_Proyecto/blob/4348be53d152c971cd0ad3b44098b821590d7a7d/.github/workflows/espe-security.yml).

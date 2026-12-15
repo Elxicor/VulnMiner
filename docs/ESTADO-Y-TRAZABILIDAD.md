@@ -1,5 +1,7 @@
 # Matriz de trazabilidad y estado de entrega
 
+Actualización 15/12/2026: el motor con las mejoras actuales está publicado en `98b905963461c1c6971832095c878a49e5542030`. La integración de ese motor en SecureShop está pendiente de aplicar el [parche preparado](actualizacion-secureshop.patch) mediante PR. El intento de crear la rama remota recibió HTTP 403. El PR #33 de prueba SQL tuvo resultado PASS sin hallazgos con el motor anterior; su repetición con el motor corregido está pendiente. Véase el [índice de enlaces oficiales](ENLACES-OFICIALES.md). Las tablas de cierre siguientes conservan la referencia histórica del 14/12/2026.
+
 Fecha de referencia: 14/12/2026. Especificación: PDF oficial, 17 páginas. Versión del motor: [v1.0.1](https://github.com/Elxicor/VulnMiner/tree/v1.0.1), SHA `bee4bcb5854a7ba87bd6e679d70c179672658307`. SecureShop: versión final `4348be53d152c971cd0ad3b44098b821590d7a7d`; E07 histórico `543514f8830ba833bf94321a0bd8289e84b4541b`.
 
 ## Estado consolidado

@@ -1,0 +1,22 @@
+diff --git a/.github/workflows/espe-security.yml b/.github/workflows/espe-security.yml
+--- a/.github/workflows/espe-security.yml
++++ b/.github/workflows/espe-security.yml
+@@ -12,9 +12,9 @@
+   vulnminer:
+     if: github.event_name == 'pull_request'
+-    uses: Elxicor/VulnMiner/.github/workflows/security.yml@bee4bcb5854a7ba87bd6e679d70c179672658307
++    uses: Elxicor/VulnMiner/.github/workflows/security.yml@98b905963461c1c6971832095c878a49e5542030
+     with:
+       profile: espe
+       tool_repository: Elxicor/VulnMiner
+-      tool_ref: bee4bcb5854a7ba87bd6e679d70c179672658307
++      tool_ref: 98b905963461c1c6971832095c878a49e5542030
+     secrets:
+       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+@@ -31,5 +31,5 @@
+         with:
+           repository: Elxicor/VulnMiner
+-          ref: bee4bcb5854a7ba87bd6e679d70c179672658307
++          ref: 98b905963461c1c6971832095c878a49e5542030
+           path: .vulnminer-tool
+           persist-credentials: false

@@ -1,5 +1,9 @@
 # Incorporación de VulnMiner a otro repositorio
 
+## Actualización del 15/12/2026
+
+El SHA propuesto para integrar las mejoras publicadas es `98b905963461c1c6971832095c878a49e5542030`. La versión histórica v1.0.1 y las ejecuciones indicadas más abajo conservan su identidad original. El [parche de SecureShop](actualizacion-secureshop.patch) sustituye las tres referencias del motor del workflow vigente de `dev`. La integración remota rechazó crear la rama con HTTP 403; el parche queda preparado para un PR revisado hacia `dev`. El procedimiento y los enlaces están en [ENLACES-OFICIALES.md](ENLACES-OFICIALES.md).
+
 ## Estado de disponibilidad
 
 La instalación local `pip install .`, wheel y Docker están verificadas. VulnMiner es público en [Elxicor/VulnMiner](https://github.com/Elxicor/VulnMiner) bajo GPL-2.0-only. La versión v1.0.1 corresponde al SHA `bee4bcb5854a7ba87bd6e679d70c179672658307`. No existe publicación en PyPI. La [acción compuesta](https://github.com/Elxicor/VulnMiner/actions/runs/49347443263) y el [workflow reutilizable en un segundo consumidor](https://github.com/Elxicor/VulnMiner-Consumer-Demo/actions/runs/49348293519) se ejecutaron en GitHub. La corrección diferencial v1.0.1 se probó localmente y su ejecución remota se registra en `docs/ESCENARIOS.md`.
@@ -42,10 +46,10 @@ on:
     types: [opened, synchronize, reopened]
 jobs:
   security:
-    uses: Elxicor/VulnMiner/.github/workflows/security.yml@bee4bcb5854a7ba87bd6e679d70c179672658307
+    uses: Elxicor/VulnMiner/.github/workflows/security.yml@98b905963461c1c6971832095c878a49e5542030
     with:
       tool_repository: Elxicor/VulnMiner
-      tool_ref: bee4bcb5854a7ba87bd6e679d70c179672658307
+      tool_ref: 98b905963461c1c6971832095c878a49e5542030
 ```
 
 El perfil ESPE requiere checks de compilación, unitarias, integración, funcionales, API, autenticación/autorización y verificación final. SecureShop ejecuta compilación, unitarias, integración, funcionales, API y autenticación/autorización en `.github/workflows/espe-security.yml`; la validación final diferenciada y el post-merge de dev se verificaron en el cierre; los resultados de cada PR deben verificarse antes de declararlos aprobados. Las ramas `dev`, `test` y `main` están cubiertas por el ruleset, que exige PR y checks `espe-gate` y `policy-guard`, sin aprobaciones generales ni bypass según el cierre.
