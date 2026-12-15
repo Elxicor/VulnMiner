@@ -167,6 +167,7 @@ class Scanner:
         services = discover_services(root)
         svc_paths = [Path(s["path"]) for s in services]
         findings, n_files, per_service = [], 0, {}
+        evaluated_files = set()
         targets = [(s["name"], Path(s["path"]), []) for s in services]
         targets.append(("(raíz/infraestructura)", root, svc_paths))          # archivos de raíz fuera de los servicios
         for name, path, skip in targets:
@@ -180,6 +181,7 @@ class Scanner:
                 text = p.read_text(encoding="utf-8", errors="ignore")
                 for a, b, t in segment(text, lang, kind):
                     units.append((rel, lang, a, b, t))
+                    evaluated_files.add(rel)
             if files == 0:
                 continue
             n_files += files
@@ -216,7 +218,7 @@ class Scanner:
                     estandares=sorted(self.standards), umbral=self.thr, modelo=self.b["model_name"],
                     entrenado=self.b["trained_at"],
                     microservicios=[dict(**s, **per_service.get(s["name"], dict(archivos=0, unidades=0, hallazgos=0))) for s in services],
-                    archivos_analizados=n_files, hallazgos=findings, por_categoria=by_cat,
+                    archivos_analizados=n_files, archivos_evaluados=sorted(evaluated_files), hallazgos=findings, por_categoria=by_cat,
                     cobertura=dict(evaluadas=self.b["evaluated"], no_evaluadas=self.b["not_evaluated"]),
                     metricas_modelo=self.b["summary_test"],
                     aviso="Los hallazgos son potenciales: requieren verificación manual o dinámica; la confianza del modelo no equivale a severidad.")

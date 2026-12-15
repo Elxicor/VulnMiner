@@ -125,7 +125,14 @@ def main(argv=None):
             changed = set(diff["changed"])
             report["hallazgos_preexistentes"] = [f for f in report["hallazgos"] if f["archivo"] not in changed]
             report["hallazgos"] = [f for f in report["hallazgos"] if f["archivo"] in changed]
-            report["archivos_modificados_evaluados"] = sorted(changed)
+            from .coverage import differential_coverage
+            from .scanner import classify
+            report.update(differential_coverage(
+                changed, report["archivos_evaluados"],
+                [path for path in changed if classify(Path(path))],
+            ))
+            if report["archivos_modificados_no_evaluados"]:
+                report["errores"].append("Archivos compatibles modificados sin evaluar: " + ", ".join(report["archivos_modificados_no_evaluados"]))
         status, code = decide(report, config)
         report["resultado"] = status; report["codigo_salida"] = code
         if code == 2:

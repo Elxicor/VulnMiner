@@ -29,6 +29,13 @@ def load_config(root):
     return config
 
 def decide(report, config):
+    if "diff" in report:
+        if "archivos_modificados_compatibles" not in report or "archivos_modificados_evaluados" not in report:
+            return "ERROR", 2
+        expected = set(report["archivos_modificados_compatibles"])
+        evaluated = set(report["archivos_modificados_evaluados"])
+        if expected - evaluated or (expected and len(expected & evaluated) < config["minimum_coverage"]):
+            return "ERROR", 2
     if report["archivos_analizados"] < config["minimum_coverage"]:
         return "ERROR", 2
     if sum(s.get("unidades", 0) for s in report.get("microservicios", [])) == 0:

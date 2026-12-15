@@ -94,6 +94,8 @@ El escaneo debe realizarse sobre el contenido del commit HEAD indicado. El modo 
 
 El modo diferencial verifica que `--head` corresponda al HEAD del checkout y rechaza cambios locales o archivos sin seguimiento no ignorados. La carpeta `.vulnminer-tool` se excluye de esa comprobación para permitir la integración de CI. Git no informa los archivos ignorados en esta verificación; para resultados reproducibles, use un checkout aislado y evite archivos de código ignorados adicionales.
 
+La cobertura diferencial registra `archivos_evaluados` (archivos que produjeron unidades para el modelo), `archivos_modificados_evaluados`, `archivos_modificados_compatibles`, `archivos_modificados_no_evaluados` y `archivos_modificados_no_compatibles`. Un archivo compatible modificado sin unidades evaluadas provoca ERROR (2), incluso si se analizaron otros archivos. Cuando hay cambios compatibles, `minimum_coverage` se exige también sobre esos archivos modificados. Los cambios solo en formatos no soportados, como Markdown, no se cuentan como evaluados; siguen sujetos a los controles generales de cobertura del proyecto. Los archivos eliminados se registran en el diff y no se exigen como archivos evaluables del checkout actual.
+
 ## Integración reutilizable en GitHub Actions
 
 El motor se consume mediante el workflow reutilizable fijado a un SHA revisado. Ejemplo para un repositorio externo con rama `main`:
