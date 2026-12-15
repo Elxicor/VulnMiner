@@ -98,6 +98,8 @@ La cobertura diferencial registra `archivos_evaluados` (archivos que produjeron 
 
 El JSON y el HTML incluyen `archivos_omitidos`, con ruta relativa y motivo: `tamano_excedido` (más de 300 000 bytes), `formato_no_soportado`, `pruebas_excluidas`, `directorio_excluido`, `enlace_simbolico`, `sin_unidades_evaluables`, `codificacion_invalida` o `error_lectura`. Se registran las omisiones encontradas en las rutas recorridas; no es un inventario completo de carpetas que el descubrimiento no visita. La lectura acepta UTF-8 con o sin BOM y no descarta bytes inválidos. Los errores de lectura o codificación también aparecen en `errores_lectura` y provocan ERROR (2), aun si otros archivos se evaluaron correctamente. Las exclusiones intencionales y formatos no soportados se informan sin bloquear por sí solos; en modo diferencial sigue vigente el control de archivos compatibles modificados sin evaluar.
 
+El descubrimiento y el escáner no siguen enlaces simbólicos ni puntos de reanálisis de Windows, incluidos enlaces en directorios antecesores. Los marcadores de tecnologías y Docker Compose se leen solo desde rutas internas sin enlaces; `.vulnminer.yml` se rechaza si está enlazado, incluso cuando su destino no existe. La evaluación con referencias de prueba también verifica que los archivos fuente permanezcan dentro del proyecto sin atravesar enlaces.
+
 ## Integración reutilizable en GitHub Actions
 
 El motor se consume mediante el workflow reutilizable fijado a un SHA revisado. Ejemplo para un repositorio externo con rama `main`:

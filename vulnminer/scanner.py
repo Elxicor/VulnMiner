@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 from .discovery import discover_services, IGNORE_DIRS
 from .model import load_bundle
+from .paths import safe_path, walk_paths
 from .taxonomy import TYPES, LABELS, CATEGORIES, OWASP_2025, OWASP_API_2023, SEVERITY_JUSTIFICATION
 
 MAX_BYTES = 300_000
@@ -84,9 +85,9 @@ def collect_files(service_path, root, include_tests=False, skip_dirs=(), omissio
     def omit(path, reason):
         if omissions is not None:
             omissions.append({"archivo": path.relative_to(root).as_posix(), "motivo": reason})
-    candidates = Path(service_path).rglob("*") if recursive else Path(service_path).iterdir()
+    candidates = walk_paths(service_path, root, recursive=recursive)
     for p in sorted(candidates):
-        if p.is_symlink():
+        if not safe_path(p, root):
             omit(p, "enlace_simbolico")
             continue
         if not p.is_file():
@@ -197,6 +198,9 @@ class Scanner:
                                      recursive=name != "(raíz/infraestructura)")
             for p, rel, lang, kind in iterator:
                 try:
+                    if not safe_path(p, root):
+                        omissions.append({"archivo": rel, "motivo": "enlace_simbolico"})
+                        continue
                     with p.open("rb") as source:
                         raw = source.read(MAX_BYTES + 1)
                     if len(raw) > MAX_BYTES:

@@ -2,12 +2,15 @@
 from pathlib import Path
 import os
 import yaml
+from .paths import safe_path
 
 DEFAULT = {"schema_version": 1, "profile": "generic", "blocking_severities": ["Crítica", "Alta", "Media"], "minimum_coverage": 1, "analyzers": ["model"]}
 ALLOWED = set(DEFAULT)
 
 def load_config(root):
     path = Path(root) / ".vulnminer.yml"
+    if not safe_path(path, root):
+        raise ValueError("Configuración enlazada o fuera del proyecto no permitida")
     if not path.exists():
         obj = {}
     else:

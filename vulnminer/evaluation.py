@@ -2,13 +2,17 @@
 import json
 from pathlib import Path
 import pandas as pd
+from .paths import safe_path
 
 def evaluate_project(report, ground_truth_path, project_root):
     gt = json.loads(Path(ground_truth_path).read_text(encoding="utf-8"))
     root = Path(project_root)
     rows, covered = [], set()
     for g in gt:
-        lines = (root / g["archivo"]).read_text(encoding="utf-8", errors="ignore").splitlines()
+        source = root / g["archivo"]
+        if not safe_path(source, root):
+            raise ValueError("La referencia de evaluación apunta a un enlace o fuera del proyecto")
+        lines = source.read_text(encoding="utf-8", errors="ignore").splitlines()
         ln = next((i + 1 for i, l in enumerate(lines) if g["needle"] in l), None)
         hits = [f for f in report["hallazgos"] if f["archivo"] == g["archivo"] and ln and f["rango"][0] <= ln <= f["rango"][1]]
         pred = {c for f in hits for c in f["owasp_top10_2025"] + f["owasp_api_2023"]}
