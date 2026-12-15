@@ -120,6 +120,7 @@ class Scanner:
         self.b = load_bundle(model_path)
         self.vec, self.clf, self.type_clf = self.b["vectorizer"], self.b["clf"], self.b["type_clf"]
         self.thr = threshold if threshold is not None else self.b["threshold"]
+        self.label_thresholds = self.b.get("label_thresholds", {}) if threshold is None else {}
         self.standards = set(standards)
         self.type_names = list(self.type_clf.classes_)
 
@@ -148,7 +149,8 @@ class Scanner:
 
     def _finding(self, svc, rel, lang, start, end, text, p, pt):
         thr = self.thr
-        labels = [l for j, l in enumerate(LABELS) if p[j + 1] >= thr and l in self.b["evaluated"]]
+        thresholds = getattr(self, "label_thresholds", self.b.get("label_thresholds", {}))
+        labels = [l for j, l in enumerate(LABELS) if p[j + 1] >= thresholds.get(l, thr) and l in self.b["evaluated"]]
         # tipo de vulnerabilidad más probable cuyo mapeo OWASP sea compatible con las etiquetas predichas
         cand = [(pt[i], t) for i, t in enumerate(self.type_names) if t != "safe"]
         cand.sort(reverse=True)

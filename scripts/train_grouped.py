@@ -12,14 +12,17 @@ sys.path.insert(0, str(ROOT))
 def main():
     import pandas as pd
     import sklearn
+    from threadpoolctl import threadpool_limits
     from vulnminer.training import train
     source = ROOT / "data" / "dataset.csv"
     target = ROOT / "tmp" / "trained_candidate.joblib"
-    result = train(pd.read_csv(source).fillna(""), save=True, output_path=target)
+    with threadpool_limits(limits=1):
+        result = train(pd.read_csv(source).fillna(""), save=True, output_path=target)
     bundle = result["bundle"]
     digest = hashlib.sha256(target.read_bytes()).hexdigest()
     target.with_suffix(".joblib.sha256").write_text(digest + "\n", encoding="ascii")
     summary = {"model_name": bundle["model_name"], "threshold": bundle["threshold"],
+               "label_thresholds": bundle["label_thresholds"],
                "summary_test": bundle["summary_test"],
                "category_f1_macro_all": sum(row["f1"] for row in bundle["metrics_test"][1:]) / (len(bundle["metrics_test"]) - 1),
                "per_label": bundle["metrics_test"], "evaluated": bundle["evaluated"],

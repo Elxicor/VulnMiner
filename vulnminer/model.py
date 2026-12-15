@@ -7,6 +7,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
+from scipy.special import expit
 from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
@@ -57,7 +58,7 @@ class SvmProba(BaseEstimator, ClassifierMixin):
         return self.ovr_.decision_function(X)
     def predict_proba(self, X):
         s = self.ovr_.decision_function(X)
-        return 1.0 / (1.0 + np.exp(-(self.a_ * s + self.b_)))
+        return expit(self.a_ * s + self.b_)
     def predict(self, X):
         return (self.predict_proba(X) >= 0.5).astype(int)
 

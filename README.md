@@ -68,6 +68,8 @@ Ejecute `python scripts/train_grouped.py` para comparar ocho candidatos (regresi
 
 El candidato se guarda en `tmp/trained_candidate.joblib`, con checksum; la comparación, métricas y trazabilidad quedan en `docs/entrenamiento_agrupado.json`. El notebook `04_model.ipynb` utiliza la misma función de entrenamiento. La publicación de un candidato se realiza actualizando conjuntamente el artefacto aprobado, su identidad y la versión de scikit-learn correspondiente.
 
+El ajuste separa además un holdout de calibración por plantilla dentro del entrenamiento (semilla 44). Los candidatos SVM se calibran con ese holdout; la validación se reserva para selección y umbrales. Se elige un umbral binario y umbrales por categoría con al menos cinco positivos y cinco negativos de validación. Las categorías elegibles con menor soporte conservan 0.5; las no elegibles quedan desactivadas. La evaluación aplica primero la decisión binaria, como el escáner. El candidato conserva `label_thresholds` para reproducir esas decisiones.
+
 ## Ejecutar la CLI
 
 El análisis Python combina el modelo con la comprobación `python-ast-sqli`: SQL construido por concatenación, interpolación o `.format()` y enviado a `execute`/`executemany` genera un hallazgo CWE-89 de severidad Alta. Esta comprobación usa el AST del archivo completo y no depende del umbral del modelo. El reporte identifica el detector; las consultas con valores enviados mediante parámetros separados no activan esta comprobación. La regresión del PR #33 de SecureShop está cubierta en `tests/test_sql_injection_regression.py`.

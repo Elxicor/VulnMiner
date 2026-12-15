@@ -27,6 +27,7 @@ Entrega: 15/12/2026 — Universidad de las Fuerzas Armadas ESPE.
 - SHA propuesto para CI: `98b905963461c1c6971832095c878a49e5542030`.
 - Estado verificado: el workflow de `dev` de SecureShop todavía referencia `bee4bcb5854a7ba87bd6e679d70c179672658307`. La actualización remota no se aplicó: la integración respondió HTTP 403 al crear la rama de actualización.
 - [Parche preparado para SecureShop](actualizacion-secureshop.patch): actualiza las tres referencias del motor (workflow reutilizable, `tool_ref` y checkout post-merge).
+- Aplicación local intentada en `Repositorio_Test_Proyecto`: el sistema rechazó escribir `.github/workflows/espe-security.yml` con `Permission denied`. Se comprobó que el workflow conservó sus referencias originales y que el repositorio consumidor no quedó modificado.
 - [PR #33 de prueba SQL — no fusionar](https://github.com/Elxicor/Repositorio_Test_Proyecto/pull/33).
 - [Ejecución original del PR #33](https://github.com/Elxicor/Repositorio_Test_Proyecto/actions/runs/49467017660): análisis aprobado sin hallazgos, notificación omitida; utilizó el motor anterior. No acredita la detección de la corrección nueva.
 - Regresión local del código exacto del PR #33: `tests/test_sql_injection_regression.py`, resultado esperado `BLOCKED`, código 1 y CWE-89.
