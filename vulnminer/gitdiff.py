@@ -1,7 +1,22 @@
 """Selección diferencial con nombres NUL para evitar ambigüedad e inyección."""
 import subprocess
 
+def verify_checkout(root, head):
+    """El análisis diferencial solo es válido para un checkout limpio del commit indicado."""
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.PIPE)
+    if not head or head.startswith("-"):
+        raise ValueError("Commit HEAD inválido")
+    expected = git("rev-parse", "--verify", head + "^{commit}").strip()
+    actual = git("rev-parse", "--verify", "HEAD^{commit}").strip()
+    if expected != actual:
+        raise ValueError("El checkout no corresponde al commit HEAD indicado")
+    if git("status", "--porcelain", "--untracked-files=all", "--", ".", ":(exclude).vulnminer-tool").strip():
+        raise ValueError("El proyecto contiene cambios o archivos sin seguimiento; se requiere un checkout limpio")
+
 def changed_files(root, base, head):
+    if not base or not head or base.startswith("-") or head.startswith("-"):
+        raise ValueError("Referencias Git inválidas")
     def git(*args):
         return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.PIPE)
     merge_base = git("merge-base", base, head).decode().strip()

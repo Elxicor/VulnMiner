@@ -62,7 +62,7 @@ def discover_services(root):
         if depth > 3:
             return
         for c in sorted(d.iterdir()):
-            if not c.is_dir() or c.name in IGNORE_DIRS or c.name.startswith("."):
+            if c.is_symlink() or not c.is_dir() or c.name in IGNORE_DIRS or c.name.startswith("."):
                 continue
             is_svc = c.resolve() in ctx or any((c / m).exists() for m in MARKERS)
             if is_svc:
@@ -72,7 +72,7 @@ def discover_services(root):
     visit(root, 1)
     if not found:   # alternativa: carpetas de primer nivel con código fuente
         for c in sorted(root.iterdir()):
-            if c.is_dir() and c.name not in IGNORE_DIRS and not c.name.startswith(".") and _has_code(c):
+            if not c.is_symlink() and c.is_dir() and c.name not in IGNORE_DIRS and not c.name.startswith(".") and _has_code(c):
                 found[c.resolve()] = c.name
     if not found and (any((root / m).exists() for m in MARKERS) or _has_code(root)):
         found[root] = root.name          # proyecto de un solo servicio

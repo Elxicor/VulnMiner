@@ -33,6 +33,9 @@ def decide(report, config):
         return "ERROR", 2
     if sum(s.get("unidades", 0) for s in report.get("microservicios", [])) == 0:
         return "ERROR", 2
+    valid_severities = {"Crítica", "Alta", "Media", "Baja"}
+    if any(f.get("severidad") not in valid_severities for f in report["hallazgos"]):
+        return "ERROR", 2
     blocking = [f for f in report["hallazgos"] if f["severidad"] in config["blocking_severities"]]
     for f in report["hallazgos"]:
         f["bloqueante"] = f in blocking

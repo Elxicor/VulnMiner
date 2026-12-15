@@ -92,6 +92,8 @@ vulnminer scan ../SecureShop --mode diff --base 55ee628743de3338706b961700e63714
 
 El escaneo debe realizarse sobre el contenido del commit HEAD indicado. El modo diferencial separa los hallazgos según archivos modificados; conserva los preexistentes en `hallazgos_preexistentes` y no garantiza detección por línea ni ausencia de regresiones semánticas.
 
+El modo diferencial verifica que `--head` corresponda al HEAD del checkout y rechaza cambios locales o archivos sin seguimiento no ignorados. La carpeta `.vulnminer-tool` se excluye de esa comprobación para permitir la integración de CI. Git no informa los archivos ignorados en esta verificación; para resultados reproducibles, use un checkout aislado y evite archivos de código ignorados adicionales.
+
 ## Integración reutilizable en GitHub Actions
 
 El motor se consume mediante el workflow reutilizable fijado a un SHA revisado. Ejemplo para un repositorio externo con rama `main`:

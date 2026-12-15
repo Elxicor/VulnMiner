@@ -82,7 +82,7 @@ def segment(text, language, kind):
 
 def collect_files(service_path, root, include_tests=False, skip_dirs=()):
     for p in sorted(Path(service_path).rglob("*")):
-        if not p.is_file():
+        if p.is_symlink() or not p.is_file():
             continue
         rel = p.relative_to(root).as_posix()
         parts = set(p.relative_to(service_path).parts[:-1])

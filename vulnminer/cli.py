@@ -70,17 +70,17 @@ def main(argv=None):
     if not root.is_dir():
         print("error: directorio inexistente", file=sys.stderr); return 2
     if a.cmd == "init":
+        if bool(a.tool_repository) != bool(a.tool_ref):
+            print("error: --tool-repository y --tool-ref deben indicarse juntos", file=sys.stderr); return 2
+        if a.tool_repository and (not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", a.tool_repository) or not re.fullmatch(r"[0-9a-f]{40}", a.tool_ref)):
+            print("error: repositorio o SHA inválido", file=sys.stderr); return 2
         target = root / ".vulnminer.yml"
         data = f"schema_version: 1\nprofile: {a.profile}\nblocking_severities: [Crítica, Alta, Media]\nminimum_coverage: 1\nanalyzers: [model]\n"
         if not target.exists():
             if not a.dry_run:
                 target.write_text(data, encoding="utf-8")
             print(data if a.dry_run else str(target))
-        if bool(a.tool_repository) != bool(a.tool_ref):
-            print("error: --tool-repository y --tool-ref deben indicarse juntos", file=sys.stderr); return 2
         if a.tool_repository:
-            if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", a.tool_repository) or not re.fullmatch(r"[0-9a-f]{40}", a.tool_ref):
-                print("error: repositorio o SHA inválido", file=sys.stderr); return 2
             branches = "[dev, test, main]" if a.profile == "espe" else "[main]"
             workflow = ("name: VulnMiner Security\n"
                         "on:\n  pull_request:\n    branches: " + branches + "\n    types: [opened, synchronize, reopened]\n"
@@ -109,14 +109,17 @@ def main(argv=None):
             raise ValueError("Modelos externos no confiables no admitidos")
         if a.threshold is not None and not 0 < a.threshold < 1:
             raise ValueError("Umbral fuera de (0,1)")
+        if a.mode == "diff":
+            if not a.base or not a.head:
+                raise ValueError("El modo diff requiere --base y --head")
+            from .gitdiff import verify_checkout
+            verify_checkout(root, a.head)
         config = load_config(root); report["politica"] = config
         report["modelo_sha256"] = hashlib.sha256(MODEL_PATH.read_bytes()).hexdigest()
         from .scanner import Scanner
         report.update(Scanner(threshold=a.threshold).scan(root, include_tests=a.include_tests))
         report["fecha"] = datetime.now(timezone.utc).isoformat()
         if a.mode == "diff":
-            if not a.base or not a.head:
-                raise ValueError("El modo diff requiere --base y --head")
             from .gitdiff import changed_files
             diff = changed_files(root, a.base, a.head); report["diff"] = diff
             changed = set(diff["changed"])
@@ -126,7 +129,7 @@ def main(argv=None):
         status, code = decide(report, config)
         report["resultado"] = status; report["codigo_salida"] = code
         if code == 2:
-            report["errores"].append("Cobertura obligatoria insuficiente o ninguna unidad evaluable")
+            report["errores"].append("Cobertura insuficiente, ninguna unidad evaluable o severidad de hallazgo inválida")
     except Exception as e:
         report["errores"].append(f"{type(e).__name__}: {e}")
         print(f"error: {e}", file=sys.stderr)
