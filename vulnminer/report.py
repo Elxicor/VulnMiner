@@ -71,6 +71,9 @@ th{{background:#f3f4f6}} .kpis{{display:flex;gap:16px;flex-wrap:wrap}} .kpi{{bac
 <table><tr><th>Archivo</th><th>Motivo</th></tr>{omission_rows or '<tr><td colspan=2>Sin omisiones registradas.</td></tr>'}</table>
 <h2>Cobertura y limitaciones</h2><p><b>Categorías evaluadas por el modelo:</b> {e(cov)}</p><p><b>No evaluadas (sin datos/mecanismos suficientes):</b> {e(nev)}</p>
 <p>Modelo: {e(res['modelo'])} · entrenado {e(res['entrenado'])} · F1 macro (test): {m['f1_macro']:.3f} · F1 micro: {m['f1_micro']:.3f}.
-Las métricas se obtuvieron sobre un conjunto de prueba separado por proyecto; el desempeño en código real puede ser menor.</p></main>
+Estas métricas históricas provienen del artefacto original y no acreditan independencia por plantilla:
+la auditoría del dataset identificó plantillas compartidas entre entrenamiento y prueba.
+La evaluación exploratoria agrupada se documenta por separado y corresponde a otro modelo;
+el desempeño en proyectos externos aún requiere validación.</p></main>
 <script>function flt(){{var v=document.getElementById('f').value;document.querySelectorAll('.card').forEach(function(c){{c.style.display=(!v||c.dataset.svc===v)?'':'none'}})}}</script></body></html>"""
     Path(path).write_text(doc, encoding="utf-8")
