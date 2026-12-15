@@ -36,7 +36,7 @@ class SvmProba(BaseEstimator, ClassifierMixin):
     def __init__(self, C=1.0, class_weight="balanced", max_iter=5000):
         self.C, self.class_weight, self.max_iter = C, class_weight, max_iter
     def fit(self, X, Y):
-        self.ovr_ = OneVsRestClassifier(LinearSVC(C=self.C, class_weight=self.class_weight, max_iter=self.max_iter)).fit(X, Y)
+        self.ovr_ = OneVsRestClassifier(LinearSVC(C=self.C, class_weight=self.class_weight, max_iter=self.max_iter, random_state=42)).fit(X, Y)
         self.a_, self.b_ = 2.0, 0.0
         return self
     def calibrate(self, X, Y):
@@ -65,7 +65,8 @@ class RFProba(RandomForestClassifier):
     """RandomForest multietiqueta con predict_proba en forma (n_muestras, n_etiquetas)."""
     def predict_proba(self, X):
         P = super().predict_proba(X)
-        return np.column_stack([p[:, 1] if p.shape[1] > 1 else np.zeros(X.shape[0]) for p in P])
+        return np.column_stack([p[:, list(classes).index(1)] if 1 in classes else np.zeros(X.shape[0])
+                                for p, classes in zip(P, self.classes_)])
 
 class LRProba(OneVsRestClassifier):
     pass
@@ -75,7 +76,7 @@ def candidates():
     out = []
     for C in (1, 10, 100):
         out.append(("Regresión logística", {"C": C},
-                    lambda C=C: OneVsRestClassifier(LogisticRegression(C=C, max_iter=3000, class_weight="balanced", solver="liblinear"))))
+                    lambda C=C: OneVsRestClassifier(LogisticRegression(C=C, max_iter=3000, class_weight="balanced", solver="liblinear", random_state=42))))
     for C in (0.1, 1, 10):
         out.append(("SVM lineal (Platt)", {"C": C}, lambda C=C: SvmProba(C=C)))
     for n, d in ((200, None), (400, 40)):

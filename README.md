@@ -60,6 +60,12 @@ Abre cada notebook y usa **Run All** en este orden. Selecciona el kernel **VulnM
 
 Cada fase usa los datos y resultados de las anteriores. Las matrices transformadas, figuras y métricas adicionales se generan al ejecutar los notebooks; no se duplican en esta entrega. El dataset ya está incluido, por lo que no necesitas Kaggle para iniciar.
 
+## Entrenamiento reproducible
+
+Ejecute `python scripts/train_grouped.py` para comparar ocho candidatos (regresión logística, SVM y Random Forest). El entrenamiento separa las plantillas con semillas 42/43, ajusta las características solo con entrenamiento y selecciona categorías, modelo y umbral con validación. La selección combina F1 binario y F1 macro de categorías. El test se evalúa después de fijar el ganador. Se rechazan particiones con código idéntico compartido.
+
+El candidato se guarda en `tmp/trained_candidate.joblib`, con checksum; la comparación, métricas y trazabilidad quedan en `docs/entrenamiento_agrupado.json`. El notebook `04_model.ipynb` utiliza la misma función de entrenamiento. La publicación de un candidato se realiza actualizando conjuntamente el artefacto aprobado, su identidad y la versión de scikit-learn correspondiente.
+
 ## Ejecutar la CLI
 
 Desde la raíz del proyecto:
