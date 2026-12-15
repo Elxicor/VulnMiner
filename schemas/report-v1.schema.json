@@ -11,6 +11,19 @@
     "resultado": {"enum": ["PASS", "BLOCKED", "ERROR"]},
     "codigo_salida": {"enum": [0, 1, 2]},
     "archivos_analizados": {"type": "integer", "minimum": 0},
+    "modelo_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "procedencia_modelo": {
+      "type": "object",
+      "required": ["repository", "revision", "release", "path", "sha256", "scikit_learn"],
+      "properties": {
+        "repository": {"type": "string", "format": "uri"},
+        "revision": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+        "release": {"type": "string"},
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "scikit_learn": {"type": "string"}
+      }
+    },
     "errores_lectura": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
     "archivos_omitidos": {
       "type": "array",

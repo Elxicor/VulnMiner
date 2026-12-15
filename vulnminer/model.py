@@ -1,6 +1,7 @@
 """Utilidades de modelado (fases Model y Assess): etiquetas multietiqueta, candidatos, métricas y serialización."""
 import warnings
 import hashlib
+from io import BytesIO
 import sklearn
 from pathlib import Path
 import joblib
@@ -13,6 +14,8 @@ from sklearn.metrics import precision_recall_fscore_support
 from sklearn.multiclass import OneVsRestClassifier
 from sklearn.svm import LinearSVC
 from .taxonomy import TARGETS, LABELS, CATEGORIES
+from .model_identity import MODEL_SHA256, MODEL_SKLEARN_VERSION, MODEL_ORIGIN
+from .paths import safe_path
 
 warnings.filterwarnings("ignore", category=UserWarning)
 warnings.filterwarnings("ignore", category=FutureWarning)
@@ -111,21 +114,36 @@ def save_bundle(bundle, path=MODEL_PATH):
     joblib.dump(bundle, path, compress=3)
     return path
 
-def load_bundle(path=None):
+def verified_model_bytes(path=None):
     p = Path(path) if path else MODEL_PATH
+    checksum = p.parent / (p.name + ".sha256")
+    if not safe_path(p, ROOT) or not safe_path(checksum, ROOT):
+        raise ValueError("Integridad del modelo inválida: ruta enlazada o fuera del paquete")
     if not p.exists():
         raise FileNotFoundError(f"No se encontró el modelo entrenado en {p}. Ejecute el notebook 04_model.ipynb o 'python tools/train_model.py'.")
     # joblib uses pickle: only the bundled, checksum-pinned artifact is trusted.
     if path is not None and p.resolve() != MODEL_PATH.resolve():
         raise ValueError("No se permite cargar un modelo externo no confiable")
-    digest = hashlib.sha256(p.read_bytes()).hexdigest()
-    expected = (p.parent / (p.name + ".sha256")).read_text(encoding="ascii").strip().split()[0]
-    if digest.lower() != expected.lower():
+    data = p.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    expected = checksum.read_text(encoding="ascii").strip().lower()
+    if digest != MODEL_SHA256 or expected != MODEL_SHA256:
         raise ValueError("Integridad del modelo inválida")
-    if sklearn.__version__ != "1.9.1":
-        raise ValueError(f"Modelo incompatible: requiere scikit-learn 1.9.1, disponible {sklearn.__version__}")
-    bundle = joblib.load(p)
+    return data
+
+
+def model_provenance():
+    return {**MODEL_ORIGIN, "sha256": MODEL_SHA256, "scikit_learn": MODEL_SKLEARN_VERSION}
+
+
+def load_bundle(path=None):
+    data = verified_model_bytes(path)
+    if sklearn.__version__ != MODEL_SKLEARN_VERSION:
+        raise ValueError(f"Modelo incompatible: requiere scikit-learn {MODEL_SKLEARN_VERSION}, disponible {sklearn.__version__}")
+    # Se deserializan exactamente los bytes verificados, sin volver a abrir el archivo.
+    bundle = joblib.load(BytesIO(data))
     required = {"vectorizer", "clf", "type_clf", "threshold", "model_name", "evaluated", "not_evaluated"}
     if not isinstance(bundle, dict) or not required.issubset(bundle):
         raise ValueError("Modelo incompatible")
+    bundle["provenance"] = model_provenance()
     return bundle

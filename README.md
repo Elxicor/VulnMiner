@@ -100,6 +100,8 @@ El JSON y el HTML incluyen `archivos_omitidos`, con ruta relativa y motivo: `tam
 
 El descubrimiento y el escáner no siguen enlaces simbólicos ni puntos de reanálisis de Windows, incluidos enlaces en directorios antecesores. Los marcadores de tecnologías y Docker Compose se leen solo desde rutas internas sin enlaces; `.vulnminer.yml` se rechaza si está enlazado, incluso cuando su destino no existe. La evaluación con referencias de prueba también verifica que los archivos fuente permanezcan dentro del proyecto sin atravesar enlaces.
 
+La identidad aprobada del modelo se fija en `vulnminer/model_identity.py`: SHA-256, versión de scikit-learn y revisión de origen del artefacto. El cargador exige coincidencia tanto del contenido como del checksum adjunto con esa identidad; cambiar ambos archivos no autoriza un modelo nuevo. Se deserializan los mismos bytes verificados en memoria, sin reabrir el artefacto. Los reportes JSON y HTML incorporan `procedencia_modelo`. Para publicar otro modelo, se deben revisar el artefacto, su evaluación, el checksum y la identidad fijada en el código, y actualizar el SHA del motor usado por los consumidores mediante PR.
+
 ## Integración reutilizable en GitHub Actions
 
 El motor se consume mediante el workflow reutilizable fijado a un SHA revisado. Ejemplo para un repositorio externo con rama `main`:

@@ -254,6 +254,8 @@ class Scanner:
         return dict(proyecto=root.name, ruta=str(root), fecha=datetime.datetime.now().isoformat(timespec="seconds"),
                     estandares=sorted(self.standards), umbral=self.thr, modelo=self.b["model_name"],
                     entrenado=self.b["trained_at"],
+                    procedencia_modelo=self.b.get("provenance", {}),
+                    modelo_sha256=self.b.get("provenance", {}).get("sha256"),
                     microservicios=[dict(**s, **per_service.get(s["name"], dict(archivos=0, unidades=0, hallazgos=0))) for s in services],
                     archivos_analizados=n_files, archivos_evaluados=sorted(evaluated_files), hallazgos=findings, por_categoria=by_cat,
                     archivos_omitidos=sorted(omissions, key=lambda item: (item["archivo"], item["motivo"])),

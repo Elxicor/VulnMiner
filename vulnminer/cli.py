@@ -1,6 +1,5 @@
 """CLI: 0 PASS, 1 BLOCKED, 2 ERROR."""
 import argparse
-import hashlib
 import json
 import os
 import re
@@ -115,7 +114,6 @@ def main(argv=None):
             from .gitdiff import verify_checkout
             verify_checkout(root, a.head)
         config = load_config(root); report["politica"] = config
-        report["modelo_sha256"] = hashlib.sha256(MODEL_PATH.read_bytes()).hexdigest()
         from .scanner import Scanner
         report.update(Scanner(threshold=a.threshold).scan(root, include_tests=a.include_tests))
         if report.get("errores_lectura"):

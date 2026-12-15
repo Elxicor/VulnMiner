@@ -44,6 +44,13 @@ def write_html(res, path):
     opts = "".join(f"<option>{e(s['name'])}</option>" for s in res["microservicios"])
     cov = ", ".join(res["cobertura"]["evaluadas"]); nev = ", ".join(res["cobertura"]["no_evaluadas"]) or "—"
     m = res["metricas_modelo"]
+    origin = res.get("procedencia_modelo", {})
+    provenance = "".join(
+        f"<tr><th>{e(label)}</th><td><code>{e(str(origin.get(key, '')))}</code></td></tr>"
+        for key, label in (("repository", "Repositorio"), ("revision", "Revisión de origen"),
+                           ("release", "Versión de origen"), ("sha256", "SHA-256 verificado"),
+                           ("scikit_learn", "scikit-learn requerido"))
+    ) if origin else ""
     omission_rows = "".join(
         f"<tr><td>{e(item['archivo'])}</td><td>{e(item['motivo'])}</td></tr>"
         for item in res.get("archivos_omitidos", [])
@@ -67,6 +74,7 @@ th{{background:#f3f4f6}} .kpis{{display:flex;gap:16px;flex-wrap:wrap}} .kpi{{bac
 <h2>Por microservicio</h2><table><tr><th>Servicio</th><th>Tecnologías</th><th>Archivos</th><th>Hallazgos</th></tr>{svc_rows}</table>
 <h2>Por categoría OWASP</h2><table><tr><th>Código</th><th>Categoría</th><th>Hallazgos</th></tr>{cat_rows or '<tr><td colspan=3>Sin hallazgos</td></tr>'}</table>
 <h2>Hallazgos</h2><p>Filtrar por servicio: <select id="f" onchange="flt()"><option value="">(todos)</option>{opts}</select></p><div id="list">{cards or '<p>Sin hallazgos.</p>'}</div>
+<h2>Identidad del modelo</h2><table>{provenance or '<tr><td>Sin procedencia registrada.</td></tr>'}</table>
 <h2>Archivos omitidos</h2><p>Omisiones registradas en las rutas recorridas por el escáner; no constituye un inventario completo del repositorio.</p>
 <table><tr><th>Archivo</th><th>Motivo</th></tr>{omission_rows or '<tr><td colspan=2>Sin omisiones registradas.</td></tr>'}</table>
 <h2>Cobertura y limitaciones</h2><p><b>Categorías evaluadas por el modelo:</b> {e(cov)}</p><p><b>No evaluadas (sin datos/mecanismos suficientes):</b> {e(nev)}</p>
