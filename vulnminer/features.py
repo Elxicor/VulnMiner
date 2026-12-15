@@ -76,7 +76,31 @@ class HandFeatures(BaseEstimator, TransformerMixin):
             rows.append(r)
         return sparse.csr_matrix(np.array(rows, dtype=np.float32))
 
+class NativeFeatures(BaseEstimator, TransformerMixin):
+    """Conteos de operaciones nativas; se añaden solo a los vectorizadores nuevos."""
+    patterns = (
+        r"\b(?:system|popen|_popen|WinExec)\s*\(",
+        r"\b(?:execv|execve|posix_spawn)\s*\(",
+        r"\bsqlite3_exec\s*\(",
+        r"\bsqlite3_prepare_v2\s*\(",
+        r"\bsqlite3_bind_\w+\s*\(",
+        r"\b(?:snprintf|sprintf)\s*\(",
+        r"\b(?:MD5|SHA1)\s*\(",
+        r"\b(?:SHA256|SHA512)\s*\(",
+        r"\b(?:printf|fprintf|syslog)\s*\([^;\n]*(?:password|token|secret)[^;\n]*%s",
+        r"\b(?:strcpy|strcat|gets)\s*\(",
+        r"\b(?:memcpy|snprintf|fgets)\s*\(",
+    )
+
+    def fit(self, X, y=None):
+        return self
+
+    def transform(self, X):
+        rows = [[np.log1p(len(re.findall(pattern, code, re.I))) for pattern in self.patterns] for code in X]
+        return sparse.csr_matrix(np.asarray(rows, dtype=np.float32).reshape(-1, len(self.patterns)))
+
+
 def build_vectorizer(max_features=30000, ngram=(1, 3), min_df=2):
     tfidf = TfidfVectorizer(tokenizer=tokenize, token_pattern=None, lowercase=False, ngram_range=ngram,
                             min_df=min_df, max_features=max_features, sublinear_tf=True, dtype=np.float32)
-    return FeatureUnion([("tfidf", tfidf), ("hand", HandFeatures())])
+    return FeatureUnion([("tfidf", tfidf), ("hand", HandFeatures()), ("native", NativeFeatures())])

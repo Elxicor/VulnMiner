@@ -55,7 +55,9 @@ def load_external(folder=EXTERNAL):
     return pd.DataFrame(out, columns=COLS)
 
 def build(seed=42, use_benchmark=True, use_external=True):
+    from .native_dataset import generate as generate_native
     parts = [pd.DataFrame(synth.generate(seed), columns=COLS)]
+    parts.append(pd.DataFrame(generate_native(), columns=COLS))
     if use_benchmark:
         parts.append(load_benchmark(seed=seed)[COLS])
     if use_external:
@@ -65,6 +67,10 @@ def build(seed=42, use_benchmark=True, use_external=True):
     df = pd.concat(parts, ignore_index=True)
     df["code"] = df["code"].astype(str)
     df = df.drop_duplicates(subset=["code"]).reset_index(drop=True)     # evita duplicados exactos / fugas
+    from .grouped_evaluation import split_templates
+    partitions = split_templates(df)
+    split_by_id = {identifier: name for name, frame in zip(("train", "val", "test"), partitions) for identifier in frame.id}
+    df["split"] = df.id.map(split_by_id)
     # ningún código idéntico puede aparecer en dos particiones
     assert df.groupby("code")["split"].nunique().max() == 1
     return df

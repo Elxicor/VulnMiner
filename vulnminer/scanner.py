@@ -34,10 +34,14 @@ def classify(path: Path):
     if ext in (".yml", ".yaml", ".json") and re.search(r"openapi|swagger", low):
         return "openapi", "config"
     return {".py": ("python", "code"), ".js": ("javascript", "code"), ".mjs": ("javascript", "code"), ".cjs": ("javascript", "code"),
-            ".ts": ("typescript", "code"), ".java": ("java", "code")}.get(ext)
+            ".ts": ("typescript", "code"), ".java": ("java", "code"),
+            ".c": ("c", "code"), ".h": ("c", "code"), ".cpp": ("cpp", "code"), ".cc": ("cpp", "code"),
+            ".cxx": ("cpp", "code"), ".hpp": ("cpp", "code"), ".hh": ("cpp", "code"), ".hxx": ("cpp", "code")}.get(ext)
 
 _ANN = re.compile(r"^\s{0,4}@\w[\w.]*(\(.*\))?\s*$")
 SIG = {
+ "c": re.compile(r"^\s{0,4}(?:[\w:*&<>]+\s+)+\w+\s*\([^;]*\)\s*\{"),
+ "cpp": re.compile(r"^\s{0,4}(?:[\w:*&<>]+\s+)+[\w:~]+\s*\([^;]*\)\s*(?:const\s*)?\{"),
  "python": re.compile(r"^\s{0,4}(@\w|def |async def |class )"),
  "javascript": re.compile(r"^\s{0,4}((async\s+)?function\b|(export\s+)?(const|let|var)\s+\w+\s*=\s*(async\s*)?(\(|function)|(app|router|server|api)\.(get|post|put|delete|patch|use|all)\(|module\.exports|exports\.|class\s)"),
  "typescript": re.compile(r"^\s{0,4}(@\w|export\s|(async\s+)?function\b|(public|private|protected|async)\s+\w+\s*\(|class\s|(app|router)\.(get|post|put|delete|patch|use)\()"),

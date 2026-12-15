@@ -1,5 +1,15 @@
 # Dataset Card — dataset.csv
 
+## Ampliación C/C++
+
+El dataset actual contiene 3728 registros: los 3296 originales y 432 fragmentos controlados nuevos (`synthetic-native-controlled`), 216 de C y 216 de C++. Cada lenguaje incorpora 108 casos seguros y 108 vulnerables. Los ejemplos cubren ejecución de comandos, SQL dinámico, secretos en logs y hashes débiles, con sus etiquetas CWE/OWASP. Son fragmentos para análisis estático generados por `vulnminer/native_dataset.py`, no programas ejecutados ni muestras tomadas de proyectos externos.
+
+Las nueve familias nativas mantienen juntas sus variantes seguras e inseguras y sus versiones C/C++ mediante `template_id`; el entrenamiento usa esa agrupación para separar las particiones. El candidato entrenado se conserva en `data/models/c_cpp_candidate.joblib`, acompañado de su checksum. Las métricas y versiones están en `entrenamiento_c_cpp.json`. El modelo aprobado empaquetado conserva su identidad anterior; el candidato nativo requiere una promoción explícita para sustituirlo.
+
+Resultado observado del candidato con características nativas: regresión logística C=100; 24 muestras de prueba C y 24 C++, cada conjunto con 12 positivas y 12 negativas, correspondientes a una familia de plantilla reservada. F1 binario y micro de categorías 1.0 en cada conjunto nativo controlado. En el conjunto de prueba combinado de todos los lenguajes: F1 binario 0.7196 y F1 micro de categorías 0.4955. Estos resultados pertenecen al candidato, no al artefacto aprobado anterior.
+
+La auditoría siguiente describe el dataset original antes de la ampliación.
+
 - **Versión auditada:** 14-12-2026, 3296 filas.
 - **Etiqueta:** `vulnerable` binaria, `vuln_type`, CWE y etiquetas OWASP multietiqueta.
 - **Fuentes:** 1940 ejemplos `synthetic-controlled`, 262 `synthetic-benign`, 1094 `owasp-benchmark-1.2`.

@@ -7,7 +7,7 @@ IGNORE_DIRS = {".git", ".vulnminer-tool", "node_modules", "venv", ".venv", "env"
                ".mypy_cache", ".pytest_cache", ".gradle", "vendor", "coverage", ".next", ".nuxt", "site-packages", "reportes", "reports"}
 MARKERS = {"package.json": "nodejs", "pom.xml": "java-maven", "build.gradle": "java-gradle", "build.gradle.kts": "java-gradle",
            "requirements.txt": "python", "pyproject.toml": "python", "Pipfile": "python", "setup.py": "python", "Dockerfile": "docker"}
-CODE_EXT = {".py", ".js", ".ts", ".java", ".mjs", ".cjs"}
+CODE_EXT = {".py", ".js", ".ts", ".java", ".mjs", ".cjs", ".c", ".h", ".cpp", ".cc", ".cxx", ".hpp", ".hh", ".hxx"}
 
 FRAMEWORKS = [("NestJS", r"@nestjs/"), ("Express", r"\"express\""), ("Spring Boot", r"spring-boot"), ("FastAPI", r"(?i)fastapi"),
               ("Flask", r"(?i)\bflask\b"), ("Django", r"(?i)\bdjango\b"), ("Next.js", r"\"next\"")]
@@ -58,7 +58,9 @@ def _stack(d):
             text += _read(f, root=d)
     if not techs:
         exts = {p.suffix for p in walk_paths(d, d) if safe_path(p, d) and p.is_file() and not any(x in IGNORE_DIRS for x in p.relative_to(d).parts)}
-        techs |= {n for e, n in ((".py", "python"), (".ts", "nodejs"), (".js", "nodejs"), (".java", "java")) if e in exts}
+        techs |= {n for e, n in ((".py", "python"), (".ts", "nodejs"), (".js", "nodejs"), (".java", "java"),
+                                (".c", "c"), (".h", "c"), (".cpp", "cpp"), (".cc", "cpp"), (".cxx", "cpp"),
+                                (".hpp", "cpp"), (".hh", "cpp"), (".hxx", "cpp")) if e in exts}
     fw = [n for n, rx in FRAMEWORKS if re.search(rx, text)]
     return sorted(techs), fw
 

@@ -64,6 +64,12 @@ Cada fase usa los datos y resultados de las anteriores. Las matrices transformad
 
 ## Entrenamiento reproducible
 
+### Ampliación C/C++
+
+El escáner reconoce `.c`, `.h`, `.cpp`, `.cc`, `.cxx`, `.hpp`, `.hh` y `.hxx`. El dataset se amplió a 3728 registros con 432 ejemplos controlados C/C++ generados por `vulnminer/native_dataset.py`.
+
+Para reproducir el entrenamiento nativo: `python scripts/train_grouped.py --output-model data/models/c_cpp_candidate.joblib --output-report docs/entrenamiento_c_cpp.json`. El candidato y su checksum se conservan en `data/models/`; las métricas por lenguaje y particiones están en `docs/entrenamiento_c_cpp.json`. Este entrenamiento no sustituye automáticamente el artefacto aprobado de `vulnminer/model_store/`.
+
 Ejecute `python scripts/train_grouped.py` para comparar ocho candidatos (regresión logística, SVM y Random Forest). El entrenamiento separa las plantillas con semillas 42/43, ajusta las características solo con entrenamiento y selecciona categorías, modelo y umbral con validación. La selección combina F1 binario y F1 macro de categorías. El test se evalúa después de fijar el ganador. Se rechazan particiones con código idéntico compartido.
 
 El candidato se guarda en `tmp/trained_candidate.joblib`, con checksum; la comparación, métricas y trazabilidad quedan en `docs/entrenamiento_agrupado.json`. El notebook `04_model.ipynb` utiliza la misma función de entrenamiento. La publicación de un candidato se realiza actualizando conjuntamente el artefacto aprobado, su identidad y la versión de scikit-learn correspondiente.
